@@ -308,7 +308,7 @@ export function createLuminaireView(host, onLeaf = () => {}) {
         g,
         material(
           new T.Color(...m.color.slice(0, 3)),
-          m.color[3] < 1 ? { transparent: true, opacity: 0.4 } : {},
+          m.color[3] < 1 ? { transparent: true, opacity: m.opacity ?? 0.4 } : {},
         ),
       );
       mesh.position.z = geometry.zShift;

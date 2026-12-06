@@ -1,6 +1,39 @@
 import { minifermerBulbs, bulbScreenNote } from "./minifermer-bulbs.js";
 import { cobSources } from "./source-specs.js";
 
+const bellflowers = {
+  bell01: {
+    name: "Колокольчик № 1 · прозрачная вставка",
+    reference: "Серия «Колокольчик»",
+    note: "Лепестковые вырезы открывают прозрачную вставку. Высота корпуса 138 мм.",
+    mounts: ["bellCob"],
+  },
+  bell02: {
+    name: "Колокольчик № 2 · 35°",
+    reference: "Серия «Колокольчик»",
+    note: "Четыре грани, округлое плечо и низкая крышка. Высота корпуса 119 мм.",
+    mounts: ["bellCob"],
+  },
+  bell03: {
+    name: "Колокольчик № 3 · 25°",
+    reference: "Серия «Колокольчик»",
+    note: "Вытянутый четырёхгранный плафон, купол и ушко. Высота с ушком 165 мм.",
+    mounts: ["bellCob"],
+  },
+  bell01v6: {
+    name: "Колокольчик № 1 · адаптер v6",
+    reference: "Серия «Колокольчик»",
+    note: "Плафон с прозрачной чашей и байонетом. Адаптер v6 в исходном размере. Высота без кабеля 543 мм.",
+    mounts: ["bellV6"],
+  },
+  bluebellv6: {
+    name: "Синий колокольчик · адаптер v6",
+    reference: "Серия «Колокольчик»",
+    note: "Вытянутый венчик с четырьмя отгибами и утопленным рассеивателем. Высота без кабеля 693 мм.",
+    mounts: ["bellV6"],
+  },
+};
+
 // The picker follows installation, while family keeps the CAD provenance.
 // Model IDs remain stable for saved settings, links and geometry.
 export const luminaireGroups = [
@@ -11,13 +44,16 @@ export const luminaireGroups = [
     name: "Настенные",
     models: ["V2", "B2", "luna", "archetto", "pinocchio"],
   },
-  { id: "pendant", name: "Подвесные", models: ["V4", "B3flex", "B3"] },
+  { id: "pendant", name: "Подвесные", models: ["V4", "B3flex", "B3", ...Object.keys(bellflowers)] },
   { id: "shelf", name: "Под полкой", models: ["B1"] },
 ];
 
 // Dimensions from the project's P00 / Soltech / flexible-B3 CAD sketches.
 // These are concept envelopes, not manufacturing or thermal approvals.
 export const luminaires = {
+  ...Object.fromEntries(Object.entries(bellflowers).map(([id, model]) => [
+    id, { ...model, family: "Авторская", optic: "none", install: 150, poseCount: 1, plantX: 0 },
+  ])),
   olive: {
     name: "Башенка с поворотными секциями",
     reference: "Оливковая · Три поворотных блока",
@@ -169,6 +205,22 @@ export const luminaires = {
 };
 
 export const mounts = {
+  bellCob: {
+    name: "Компактная плата · примерка",
+    type: "panel",
+    opening: [34, 34],
+    body: [34, 34, 4],
+    margin: 2,
+    note: "Для сравнения принят габарит 34 × 34 мм внутри плафона. Свет рассчитывается по открытой плате. Рассеяние, крепёж и охлаждение требуют отдельной проверки.",
+  },
+  bellV6: {
+    name: "Адаптер v6 · примерка платы",
+    type: "panel",
+    opening: [86, 86],
+    body: [86, 86, 4],
+    margin: 2,
+    note: "В круглый проход Ø122 мм вписан квадрат 86 × 86 мм. Расчёт использует открытую плату. Рассеяние плафона, крепёж платы и охлаждение требуют отдельной проверки.",
+  },
   oliveCassette: {
     name: "Внутренняя кассета · проект",
     type: "panel",

@@ -103,7 +103,7 @@ export function normalizeFitting(input = {}) {
     clamp(
       s.pose,
       0,
-      ["B2", "B3", "G2", "pinocchio"].includes(s.model)
+      m.poseCount ? m.poseCount - 1 : ["B2", "B3", "G2", "pinocchio"].includes(s.model)
         ? 2
         : ["luna", "archetto", "B3flex", "olive"].includes(s.model)
           ? 0
