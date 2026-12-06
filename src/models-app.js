@@ -59,7 +59,7 @@ if (requestedBeam !== null)
   state = changeFitting(state, "beamAngle", requestedBeam);
 for (const name of ["material", "reflectance"]) {
   const requested = new URL(location.href).searchParams.get(name);
-  if (state.model === "bell03v6" && requested !== null)
+  if (luminaires[state.model].customE27Controls && requested !== null)
     state = changeFitting(state, name, requested);
 }
 const controls = Object.fromEntries(
@@ -221,8 +221,10 @@ function renderControls(poses, geometry) {
     compatibleSources(state.mount).map((id) => [id, fittingSources[id].name]),
     state.source,
   );
-  hide("beam-field", state.model !== "bell03v6");
-  q("beamAngle").disabled = state.model !== "bell03v6";
+  hide("beam-field", !luminaires[state.model].customE27Controls);
+  q("beamAngle").disabled = !luminaires[state.model].customE27Controls;
+  q("beam-note").textContent = "Угол по половине максимума (FWHM). Мощность и общий PPF выбранной лампочки сохраняются; меняется распределение света. Проектная оптика, не измерение. " +
+    (state.model === "bellRoundE27" ? "Округлая форма плафона остаётся одинаковой." : "Раскрытие плафона остаётся 25°.");
   const sourceRows = sourceModules[state.source]?.rows;
   hide("source-current-field", !sourceRows);
   if (sourceRows)
@@ -330,10 +332,10 @@ function renderControls(poses, geometry) {
     q("screen-note").textContent += " " + bulbScreenNote;
   hide(
     "material-controls",
-    state.model !== "bell03v6" && (m.optic === "none" || (m.optic === "cone" && !state.screen)),
+    !luminaires[state.model].customE27Controls && (m.optic === "none" || (m.optic === "cone" && !state.screen)),
   );
-  q("material-label").textContent = state.model === "bell03v6" ? "Внутренняя поверхность стенок" : "Поверхность экрана";
-  hide("finish-note", state.model !== "bell03v6");
+  q("material-label").textContent = luminaires[state.model].customE27Controls ? "Внутренняя поверхность стенок" : "Поверхность экрана";
+  hide("finish-note", !luminaires[state.model].customE27Controls);
   hide("reflectance-field", state.material === "absorb");
   hide("no-screen", m.optic !== "none");
   q("no-screen").textContent = state.mount === "bellE27"
@@ -344,14 +346,14 @@ function renderControls(poses, geometry) {
   if (source.prototype)
     q("fit").textContent += ` · PPF ≈ ${fmt(source.ppfLevels[1])} мкмоль/с · расчётный проект`;
   q("model-note").textContent = `${m.reference}. ${m.note}`;
-  if (state.model === "bell03v6")
+  if (luminaires[state.model].customE27Controls)
     q("model-note").textContent = q("model-note").textContent.replace(
       "Внутренняя поверхность плафона зеркальная; отражение 90% — расчётное допущение.",
       `Внутренняя поверхность стенок: ${{mirror:"зеркальная", diffuse:"матовая отражающая", absorb:"поглощающая"}[state.material]}; отражение ${state.material === "absorb" ? 0 : state.reflectance}% — расчётное допущение.`);
 
   q("mount-note").textContent = mounts[state.mount].note;
   q("source-note").replaceChildren(
-    document.createTextNode((state.model === "bell03v6"
+    document.createTextNode((luminaires[state.model].customE27Controls
       ? lightOutput(state, 1).note : source.evidence) + " "),
   );
   const link = document.createElement("a");
@@ -387,7 +389,7 @@ function renderControls(poses, geometry) {
       sourceLink.target = "_blank";
       sourceLink.rel = "noopener";
       sourceLink.textContent = s.name;
-      sourceLink.title = state.model === "bell03v6" && s.prototype
+      sourceLink.title = luminaires[state.model].customE27Controls && s.prototype
         ? s.evidence.replace("пучок 60°", `пучок ${state.beamAngle}°`)
           .replace("зеркальные стенки трассируются отдельно", "стенки трассируются с выбранной внутренней поверхностью") : s.evidence;
       tr.firstChild.replaceChildren(sourceLink);
@@ -688,7 +690,7 @@ for (const [name, control] of Object.entries(controls))
       url.searchParams.set("model", state.model);
       url.searchParams.set("source", state.source);
       for (const setting of ["beamAngle", "material", "reflectance"])
-        if (state.model === "bell03v6") url.searchParams.set(setting, state[setting]);
+        if (luminaires[state.model].customE27Controls) url.searchParams.set(setting, state[setting]);
         else url.searchParams.delete(setting);
       history.replaceState(null, "", url);
     }

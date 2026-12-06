@@ -11,7 +11,7 @@ export function sourceFit(mountId, sourceId) {
   if (!mount || !source || mount.type !== source.type)
     return { ok: false, reason: "Другой тип крепления" };
   if (source.mounts && !source.mounts.includes(mountId))
-    return { ok: false, reason: "Кастомная E27 рассчитана для компактных колокольчиков с адаптером" };
+    return { ok: false, reason: "Кастомная E27 рассчитана для колокольчиков с посадкой E27" };
   if (mount.sources && !mount.sources.includes(sourceId))
     return {
       ok: false,
@@ -127,7 +127,7 @@ export function normalizeFitting(input = {}) {
   const currents = modules[s.source]?.rows.map((row) => row[0]);
   s.sourceCurrent = currents?.includes(Number(s.sourceCurrent))
     ? Number(s.sourceCurrent) : 350;
-  s.beamAngle = s.model === "bell03v6" && [30, 40, 60].includes(Number(s.beamAngle))
+  s.beamAngle = m.customE27Controls && [30, 40, 60].includes(Number(s.beamAngle))
     ? Number(s.beamAngle) : 60;
   s.tariff = clamp(s.tariff, 0, 100, 8.9);
   s.driverEfficiency = clamp(s.driverEfficiency, 50, 100, 90);

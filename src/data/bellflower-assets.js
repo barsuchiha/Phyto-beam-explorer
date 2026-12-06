@@ -23,5 +23,9 @@ export const bellflowerAssets = {
   "bell03v6": {
     "file": "bell03v6-e34204f24be9.json",
     "archive": "design/bellflower/Bellflower_03_E27_70mm.step"
+  },
+  "bellRoundE27": {
+    "file": "bellRoundE27-4afe7960b1a3.json",
+    "archive": "design/bellflower/Bellflower_Round_E27_Neck.step"
   }
 };

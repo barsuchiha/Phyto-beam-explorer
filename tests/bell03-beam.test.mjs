@@ -8,11 +8,12 @@ import {buildLuminaireScene} from '../src/models/luminaire-scene.js';
 import {lightOutput,calculateLuminaire} from '../src/models/luminaire-light.js';
 import {sourceBudget} from '../src/models/source-budget.js';
 import {triangleArea} from '../src/models/leaf-geometry.js';
-const [pose]=JSON.parse(readFileSync(new URL('../data/cad/'+cadAssets.bell03v6.file,import.meta.url)));
+for (const model of ['bell03v6','bellRoundE27']) {
+const [pose]=JSON.parse(readFileSync(new URL('../data/cad/'+cadAssets[model].file,import.meta.url)));
 
-test('Sketch 3 beam selection preserves all three lamp powers, flux ranges, geometry and placement',()=>{
+test(model+'  beam selection preserves all three lamp powers, flux ranges, geometry and placement',()=>{
  for(const source of Object.keys(customE27)){
-  const initial=normalizeFitting({model:'bell03v6',source,install:140,plantOffset:10,plantSize:50,hours:14});
+  const initial=normalizeFitting({model,source,install:140,plantOffset:10,plantSize:50,hours:14});
   const geometry=buildLuminaireScene(initial,pose),budget=sourceBudget(initial,1);
   for(const angle of [30,40,60]){
    const state=changeFitting(initial,'beamAngle',String(angle));
@@ -31,17 +32,17 @@ test('Sketch 3 beam selection preserves all three lamp powers, flux ranges, geom
   assert.equal(changeFitting(changeFitting(initial,'beamAngle',30),'source','customE27_24').beamAngle,30);
  }
  for(const beamAngle of [undefined,null,'oops',0,35,90,Infinity])
-  assert.equal(normalizeFitting({model:'bell03v6',beamAngle}).beamAngle,60);
+  assert.equal(normalizeFitting({model,beamAngle}).beamAngle,60);
  const other=normalizeFitting({model:'bell01v6',beamAngle:30});
  assert.equal(other.beamAngle,60);
  assert.deepEqual(lightOutput(other,1).curves,[60,60,60]);
- assert.equal(normalizeFitting(JSON.parse(JSON.stringify({model:'bell03v6',beamAngle:40}))).beamAngle,40);
+ assert.equal(normalizeFitting(JSON.parse(JSON.stringify({model,beamAngle:40}))).beamAngle,40);
 });
 
-test('narrower beams concentrate more of the same PPF on an aligned target with a closed photon budget',()=>{
+test(model+' narrower beams concentrate more of the same PPF on an aligned target with a closed photon budget',()=>{
  const fractions=[];
  for(const beamAngle of [60,40,30]){
-  const state=normalizeFitting({model:'bell03v6',source:'customE27_24',beamAngle});
+  const state=normalizeFitting({model,source:'customE27_24',beamAngle});
   const scene=buildLuminaireScene(state,pose),p=scene.sources[0].p;
   const center=[p[0],p[1],p[2]-.5],radius=.15;
   const edge=i=>[center[0]+radius*Math.cos(i*2*Math.PI/64),center[1]+radius*Math.sin(i*2*Math.PI/64),center[2]];
@@ -58,3 +59,5 @@ test('narrower beams concentrate more of the same PPF on an aligned target with 
  assert.ok(fractions[1]>fractions[0]*1.3,JSON.stringify(fractions));
  assert.ok(fractions[2]>fractions[1]*1.15,JSON.stringify(fractions));
 });
+
+}

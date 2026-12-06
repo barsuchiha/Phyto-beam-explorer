@@ -1,3 +1,4 @@
+import { luminaires } from "../data/luminaires.js";
 import { customE27 } from "../data/custom-e27.js";
 import { bulbModel } from "./minifermer-bulbs.js";
 import { buildLeafBVH, hitLeaves } from "./leaf-bvh.js";
@@ -41,13 +42,13 @@ export function lightOutput(state, count) {
   }
   if (customE27[state.source]) {
     const source = customE27[state.source];
-    const angle = state.model === "bell03v6" && [30, 40, 60].includes(state.beamAngle)
+    const angle = luminaires[state.model]?.customE27Controls && [30, 40, 60].includes(state.beamAngle)
       ? state.beamAngle : source.angle;
     return {
       fluxes: source.ppfLevels.map(f => f * count),
       curves: [angle, angle, angle],
       note: source.evidence.replace("пучок 60°", `пучок ${angle}°`)
-        .replace("зеркальные стенки трассируются отдельно", state.model === "bell03v6"
+        .replace("зеркальные стенки трассируются отдельно", luminaires[state.model]?.customE27Controls
           ? "стенки трассируются с выбранной внутренней поверхностью" : "зеркальные стенки трассируются отдельно") + " Штатное диммирование не задано: для сравнения все три лампы работают на своей полной мощности.",
     };
   }

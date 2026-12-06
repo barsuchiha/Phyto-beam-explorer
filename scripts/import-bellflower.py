@@ -14,6 +14,7 @@ MODELS = [
     ('bell01', 'Bellflower_01_Clear', None, 75),
     ('bell01v6', 'Bellflower_01_E27_70mm', None, 70),
     ('bell03v6', 'Bellflower_03_E27_70mm', None, 70),
+    ('bellRoundE27', 'Bellflower_Round_E27_Neck', None, 70),
     ('bluebellv6', 'Bluebell_Adapter_v6', None, 354),
 ]
 

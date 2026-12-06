@@ -331,7 +331,7 @@ export function buildLuminaireScene(state, pose) {
     collision,
     olive,
     fixture: model.innerFinish === "mirror"
-      ? bellflowerFixture(pose, zShift, lampShift, state.model === "bell03v6"
+      ? bellflowerFixture(pose, zShift, lampShift, model.customE27Controls
         ? { material: state.material, reflectance: state.reflectance / 100 } : {}) : olive?.fixture,
     room,
     window,

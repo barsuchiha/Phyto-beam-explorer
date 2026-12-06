@@ -7,10 +7,11 @@ import {buildLuminaireScene} from '../src/models/luminaire-scene.js';
 import {bellflowerTemplate} from '../src/models/bellflower-optics.js';
 import {tracePath,calculateLuminaire,lightOutput} from '../src/models/luminaire-light.js';
 import {sourceBudget} from '../src/models/source-budget.js';
-const [pose]=JSON.parse(readFileSync(new URL('../data/cad/'+cadAssets.bell03v6.file,import.meta.url)));
+for (const model of ['bell03v6','bellRoundE27']) {
+const [pose]=JSON.parse(readFileSync(new URL('../data/cad/'+cadAssets[model].file,import.meta.url)));
 
-test('Sketch 3 applies each finish only on cavity faces while preserving source and placement',()=>{
- const initial=normalizeFitting({model:'bell03v6',source:'customE27_16',beamAngle:40,reflectance:90});
+test(model+'  applies each finish only on cavity faces while preserving source and placement',()=>{
+ const initial=normalizeFitting({model,source:'customE27_16',beamAngle:40,reflectance:90});
  const first=buildLuminaireScene(initial,pose);
  const t=bellflowerTemplate(pose).triangles.find(t=>t.inward);
  const p=t.points[0].map((_,j)=>t.points.reduce((sum,v)=>sum+v[j],0)/3);
@@ -36,10 +37,10 @@ test('Sketch 3 applies each finish only on cavity faces while preserving source 
  assert.ok(other.fixture);
 });
 
-test('all three finishes conserve photons at fixed lamp PPF and produce different transport',()=>{
+test(model+' all three finishes conserve photons at fixed lamp PPF and produce different transport',()=>{
  const fractions=[];
  for(const material of ['mirror','diffuse','absorb']){
-  const state=normalizeFitting({model:'bell03v6',source:'customE27_24',beamAngle:60,material,install:120,plantSize:40,plantOffset:0});
+  const state=normalizeFitting({model,source:'customE27_24',beamAngle:60,material,install:120,plantSize:40,plantOffset:0});
   const result=calculateLuminaire(state,buildLuminaireScene(state,pose),32768);
   assert.deepEqual(result.output.fluxes,lightOutput(state,1).fluxes);
   const metric=result.metrics[result.middle];
@@ -50,3 +51,5 @@ test('all three finishes conserve photons at fixed lamp PPF and produce differen
  assert.ok(fractions[2]>fractions[0],JSON.stringify(fractions));
  assert.notEqual(fractions[1],fractions[0]);
 });
+
+}

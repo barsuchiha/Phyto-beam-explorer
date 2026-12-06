@@ -1,0 +1,35 @@
+{
+  "model": "bellRoundE27",
+  "source_z_mm": 70,
+  "rim_z_mm": -1e-07,
+  "shell_width_mm": 204.6401393305751,
+  "shell_height_mm": 235.0000002,
+  "neck_inner_diameter_mm": 46,
+  "neck_outer_diameter_mm": 52,
+  "neck_start_z_mm": 185,
+  "socket_bottom_z_mm": 188.3,
+  "socket_top_z_mm": 228.3,
+  "body_top_z_mm": 238,
+  "neck_vent_count": 8,
+  "neck_vent_diameter_mm": 4,
+  "adapter_present": false,
+  "fixture_height_with_cord_mm": 331.5110001015852,
+  "fixture_height_without_cord_mm": 244.0500001,
+  "variants": [
+    {
+      "diameter_mm": 65,
+      "recess_mm": 70,
+      "clashes": []
+    },
+    {
+      "diameter_mm": 80,
+      "recess_mm": 70,
+      "clashes": []
+    },
+    {
+      "diameter_mm": 100,
+      "recess_mm": 70,
+      "clashes": []
+    }
+  ]
+}
