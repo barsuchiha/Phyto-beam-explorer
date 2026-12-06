@@ -1,0 +1,24 @@
+{
+  "source_z_mm": 70.0,
+  "rim_z_mm": -1e-07,
+  "shell_height_mm": 386.813316696237,
+  "shell_width_mm": 370.59314235856334,
+  "socket_top_mm": 228.3,
+  "variants": [
+    {
+      "diameter_mm": 65,
+      "recess_mm": 70.0000001,
+      "clashes": []
+    },
+    {
+      "diameter_mm": 80,
+      "recess_mm": 70.0000001,
+      "clashes": []
+    },
+    {
+      "diameter_mm": 100,
+      "recess_mm": 70.0000001,
+      "clashes": []
+    }
+  ]
+}

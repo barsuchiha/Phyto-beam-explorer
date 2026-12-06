@@ -41,6 +41,23 @@ test('E27 switching preserves the common scene and 70mm recess, including migrat
   assert.equal(sourceFit('bellE27','mfE27_25').ok,false);
 });
 
+test('the shade keeps a tall tapered bell profile independently of the 70mm recess', () => {
+  const shell=pose.meshes.find(m=>m.name.includes('Petal_shade'));
+  const points=Array.from({length:shell.v.length/3},(_,i)=>shell.v.slice(i*3,i*3+3).map(v=>v/10));
+  const zs=points.map(p=>p[2]), minZ=Math.min(...zs), maxZ=Math.max(...zs);
+  const xs=points.map(p=>p[0]), width=Math.max(...xs)-Math.min(...xs);
+  const height=maxZ-minZ;
+  assert.ok(height/width>.9, `Flattened shade: height ${height}, width ${width}`);
+  const top=points.filter(p=>p[2]>=minZ+height*.8);
+  const bottom=points.filter(p=>p[2]<=minZ+height*.25);
+  const radius=items=>Math.max(...items.map(p=>Math.hypot(p[0],p[1])));
+  assert.ok(radius(top)<radius(bottom)*.7, 'The neck must visibly narrow relative to the lower bell');
+  const carrier=pose.meshes.find(m=>m.name.includes('E27_drop_tube'));
+  assert.ok(carrier, 'The lower lamp socket needs an internal support');
+  const tubeBottom=Math.min(...carrier.v.filter((_,i)=>i%3===2))/10;
+  near(tubeBottom,pose.sources[0].center[2]+158.3);
+});
+
 test('custom E27 photons and mains consumption share one hypothesis and never count the driver twice', () => {
   const counts=[48,96,144];
   for (const [i,id] of ids.entries()) {

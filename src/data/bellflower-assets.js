@@ -13,7 +13,7 @@ export const bellflowerAssets = {
     "archive": "design/bellflower/Bellflower_01_Clear.step"
   },
   "bell01v6": {
-    "file": "bell01v6-637fddf0a666.json",
+    "file": "bell01v6-a9798fd0d2cd.json",
     "archive": "design/bellflower/Bellflower_01_E27_70mm.step"
   },
   "bluebellv6": {

@@ -1,12 +1,16 @@
-"""Import the 70mm-recess concept, excluding replaceable lamp/socket envelopes.
-Usage: uv run --python 3.11 --with build123d==0.10.0 --with ocp_gordon==0.1.17 python scripts/import-custom-e27.py /path/to/Bellflower_01_E27_balanced_70mm.step
+"""Import the 70mm-recess concept, excluding replaceable lamp/socket envelopes. Source height is independent of shade geometry.
+Usage: uv run --python 3.11 --with build123d==0.10.0 --with ocp_gordon==0.1.17 python scripts/import-custom-e27.py design/bellflower/Bellflower_01_E27_70mm.step --emitter-z 70
 """
 from pathlib import Path
-import sys, json
+import argparse, json
 from hashlib import sha256
 from build123d import import_step, export_step, Compound
 ROOT=Path(__file__).resolve().parents[1]
-source=import_step(sys.argv[1])
+parser = argparse.ArgumentParser()
+parser.add_argument("source")
+parser.add_argument("--emitter-z", type=float, default=70.0)
+args = parser.parse_args()
+source=import_step(args.source)
 parts=source.children[:16]
 assert len(parts)==16 and all(p.is_valid for p in parts)
 archive='design/bellflower/Bellflower_01_E27_70mm.step'
@@ -15,7 +19,7 @@ def mesh(body):
  points,triangles=body.tessellate(.42,.32)
  color=[round(c,3) for c in body.color]
  return dict(name=body.label,color=color,v=[round(c*10) for point in points for c in point],t=[i for t in triangles for i in t],opacity=color[3])
-pose=dict(label='Подвес E27 · 70 мм до края',meshes=[mesh(p) for p in parts],sources=[dict(center=[0,0,354],tilt=0)])
+pose=dict(label='Подвес E27 · 70 мм до края',meshes=[mesh(p) for p in parts],sources=[dict(center=[0,0,args.emitter_z],tilt=0)])
 raw=json.dumps([pose],ensure_ascii=False,separators=(',',':')).encode()
 name=f'bell01v6-{sha256(raw).hexdigest()[:12]}.json'
 (ROOT/'data/cad'/name).write_bytes(raw)
