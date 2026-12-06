@@ -15,7 +15,7 @@ export function sourceFit(mountId, sourceId) {
   if (mount.sources && !mount.sources.includes(sourceId))
     return {
       ok: false,
-      reason: mountId === "bellE27" ? "Для этой сборки предусмотрены три кастомные E27" : "Для этой кассеты предусмотрены две узкие COMPACT 21",
+      reason: mountId === "bellE27" ? "Для этой сборки предусмотрены три кастомные E27" : mountId === "podRail" ? "Для стручка предусмотрены три кастомные LED-линейки" : "Для этой кассеты предусмотрены две узкие COMPACT 21",
     };
   if (mount.type === "bulb")
     return {
@@ -58,6 +58,7 @@ export const modelDefaults = {
   enabled: true,
   sourceCurrent: 350,
   beamAngle: 60,
+  podOptic: "cutoff",
   tariff: 8.9,
   driverEfficiency: 90,
   cooling: "shared-05",
@@ -129,6 +130,7 @@ export function normalizeFitting(input = {}) {
     ? Number(s.sourceCurrent) : 350;
   s.beamAngle = m.customE27Controls && [30, 40, 60].includes(Number(s.beamAngle))
     ? Number(s.beamAngle) : 60;
+  s.podOptic = ["original", "lens"].includes(s.podOptic) ? s.podOptic : "cutoff";
   s.tariff = clamp(s.tariff, 0, 100, 8.9);
   s.driverEfficiency = clamp(s.driverEfficiency, 50, 100, 90);
   s.ambient = clamp(s.ambient, 18, 35, 25);

@@ -62,6 +62,9 @@ for (const name of ["material", "reflectance"]) {
   if (luminaires[state.model].customE27Controls && requested !== null)
     state = changeFitting(state, name, requested);
 }
+const requestedPodOptic = new URL(location.href).searchParams.get("podOptic");
+if (luminaires[state.model].pod && requestedPodOptic !== null)
+  state = changeFitting(state,"podOptic",requestedPodOptic);
 const controls = Object.fromEntries(
   Object.keys(state)
     .map((k) => [k, q(k)])
@@ -143,7 +146,7 @@ function selectModel(model) {
   const url = new URL(location.href);
   url.searchParams.set("model", state.model);
   url.searchParams.delete("source");
-  for (const name of ["beamAngle", "material", "reflectance"]) url.searchParams.delete(name);
+  for (const name of ["beamAngle", "material", "reflectance", "podOptic"]) url.searchParams.delete(name);
   history.replaceState(null, "", url);
   save();
   render();
@@ -221,6 +224,8 @@ function renderControls(poses, geometry) {
     compatibleSources(state.mount).map((id) => [id, fittingSources[id].name]),
     state.source,
   );
+  hide("pod-field", !m.pod);
+  q("podOptic").disabled = !m.pod;
   hide("beam-field", !luminaires[state.model].customE27Controls);
   q("beamAngle").disabled = !luminaires[state.model].customE27Controls;
   q("beam-note").textContent = "Угол по половине максимума (FWHM). Мощность и общий PPF выбранной лампочки сохраняются; меняется распределение света. Проектная оптика, не измерение. " +
@@ -332,7 +337,7 @@ function renderControls(poses, geometry) {
     q("screen-note").textContent += " " + bulbScreenNote;
   hide(
     "material-controls",
-    !luminaires[state.model].customE27Controls && (m.optic === "none" || (m.optic === "cone" && !state.screen)),
+    m.pod || (!luminaires[state.model].customE27Controls && (m.optic === "none" || (m.optic === "cone" && !state.screen))),
   );
   q("material-label").textContent = luminaires[state.model].customE27Controls ? "Внутренняя поверхность стенок" : "Поверхность экрана";
   hide("finish-note", !luminaires[state.model].customE27Controls);
@@ -685,13 +690,15 @@ for (const [name, control] of Object.entries(controls))
     if (name === "plantTurn" && latestGeometry)
       state = { ...state, windowWallY: latestGeometry.window.y };
     state = changeFitting(state, name, value);
-    if (["source", "beamAngle", "material", "reflectance"].includes(name)) {
+    if (["source", "beamAngle", "material", "reflectance", "podOptic"].includes(name)) {
       const url = new URL(location.href);
       url.searchParams.set("model", state.model);
       url.searchParams.set("source", state.source);
       for (const setting of ["beamAngle", "material", "reflectance"])
         if (luminaires[state.model].customE27Controls) url.searchParams.set(setting, state[setting]);
         else url.searchParams.delete(setting);
+      if (luminaires[state.model].pod) url.searchParams.set("podOptic", state.podOptic);
+      else url.searchParams.delete("podOptic");
       history.replaceState(null, "", url);
     }
     if (["tariff", "driverEfficiency", "cooling", "ambient"].includes(name)) {

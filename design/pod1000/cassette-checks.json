@@ -1,0 +1,10 @@
+{
+  "podFloor": {
+    "parts": 27,
+    "cassette_clashes": []
+  },
+  "podPendant": {
+    "parts": 23,
+    "cassette_clashes": []
+  }
+}

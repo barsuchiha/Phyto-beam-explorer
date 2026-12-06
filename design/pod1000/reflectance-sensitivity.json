@@ -1,0 +1,49 @@
+{
+  "assumption": "All opaque surfaces: Lambertian reflectance 3% or 8%, not measured coatings",
+  "results": [
+    {
+      "reflectance": 0.03,
+      "podOptic": "cutoff",
+      "rays": 65536,
+      "escaped_fraction": 0.1357038716614438,
+      "outside30_fraction_of_LED": 0.0004172661782739909,
+      "outside30_fraction_of_escape": 0.003074828839924282,
+      "absorbed_fraction": 0.8642961283247163,
+      "residual_fraction": 1.3847767872916818e-11,
+      "budget_sum": 1.000000000000008
+    },
+    {
+      "reflectance": 0.03,
+      "podOptic": "lens",
+      "rays": 65536,
+      "escaped_fraction": 0.5218596390004998,
+      "outside30_fraction_of_LED": 0.00036327031220012286,
+      "outside30_fraction_of_escape": 0.0006961073151698074,
+      "absorbed_fraction": 0.4781403609944768,
+      "residual_fraction": 5.022521088005398e-12,
+      "budget_sum": 0.9999999999999992
+    },
+    {
+      "reflectance": 0.08,
+      "podOptic": "cutoff",
+      "rays": 65536,
+      "escaped_fraction": 0.1374043102987424,
+      "outside30_fraction_of_LED": 0.0011795355373499022,
+      "outside30_fraction_of_escape": 0.008584414381072715,
+      "absorbed_fraction": 0.8625956896955235,
+      "residual_fraction": 5.745331932970384e-12,
+      "budget_sum": 1.0000000000000113
+    },
+    {
+      "reflectance": 0.08,
+      "podOptic": "lens",
+      "rays": 65536,
+      "escaped_fraction": 0.5228838705823853,
+      "outside30_fraction_of_LED": 0.0010189347261297284,
+      "outside30_fraction_of_escape": 0.001948682649160404,
+      "absorbed_fraction": 0.4771161294155247,
+      "residual_fraction": 2.0907786787277506e-12,
+      "budget_sum": 1.0000000000000007
+    }
+  ]
+}

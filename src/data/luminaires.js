@@ -1,3 +1,4 @@
+import { podModules } from "./pod1000.js";
 import { customE27 } from "./custom-e27.js";
 import { minifermerBulbs, bulbScreenNote } from "./minifermer-bulbs.js";
 import { cobSources } from "./source-specs.js";
@@ -54,20 +55,22 @@ const bellflowers = {
 // The picker follows installation, while family keeps the CAD provenance.
 // Model IDs remain stable for saved settings, links and geometry.
 export const luminaireGroups = [
-  { id: "floor", name: "Напольные", models: ["olive", "A2", "stello"] },
+  { id: "floor", name: "Напольные", models: ["olive", "A2", "stello", "podFloor"] },
   { id: "table", name: "Настольные", models: ["A1", "G2"] },
   {
     id: "wall",
     name: "Настенные",
     models: ["V2", "B2", "luna", "archetto", "pinocchio"],
   },
-  { id: "pendant", name: "Подвесные", models: ["V4", "B3flex", "B3", ...Object.keys(bellflowers)] },
+  { id: "pendant", name: "Подвесные", models: ["V4", "B3flex", "B3", "podPendant", ...Object.keys(bellflowers)] },
   { id: "shelf", name: "Под полкой", models: ["B1"] },
 ];
 
 // Dimensions from the project's P00 / Soltech / flexible-B3 CAD sketches.
 // These are concept envelopes, not manufacturing or thermal approvals.
 export const luminaires = {
+  podFloor: {name:"Стручок 100 см · на стойке",reference:"Авторский стручок · общие поворотные скобы",family:"Авторская",optic:"pod",pod:true,install:null,poseCount:1,plantX:0,mounts:["podRail"],note:"Корпус 1000 × 136 × 92 мм, щель 940 мм, LED-линейка 900 мм. Свет направлен на растение сбоку. Те же две скобы, что у подвеса. Чёрная отсечная кассета: проход 4 мм, глубина 14,5 мм. Ограничение ±15° поперёк щели проверяется геометрией; оно оплачивается поглощением света. Охлаждение и крепления не подтверждены."},
+  podPendant: {name:"Стручок 100 см · горизонтальный подвес",reference:"Авторский стручок · общие поворотные скобы",family:"Авторская",optic:"pod",pod:true,install:150,installMax:220,poseCount:1,plantX:0,mounts:["podRail"],note:"Тот же метровый корпус на двух тросах, щелью вниз. LED-линейка 900 мм, 12 / 24 / 36 Вт — проект. Сравните исходную щель и поглощающую кассету ≤30° поперёк щели. Поглощённый свет не доходит до растения и нагревает конструкцию. Это расчётная геометрия, не сертифицированный светильник."},
   ...Object.fromEntries(Object.entries(bellflowers).map(([id, model]) => [
     id, { ...model, note: model.note + " Внутренняя поверхность плафона зеркальная; отражение 90% — расчётное допущение. Пропускание вставок и рассеивателя пока не откалибровано.", innerFinish: "mirror", family: "Авторская", optic: "none", install: 150, poseCount: 1, plantX: 0 },
   ])),
@@ -222,6 +225,7 @@ export const luminaires = {
 };
 
 export const mounts = {
+ podRail:{name:"LED-линейка 900 мм · проект",type:"panel",opening:[12,902],margin:0,body:[12,902,4],sources:Object.keys(podModules),note:"Линейная плата 10 × 900 мм. Переключение плотности LED сохраняет положение и ширину светящегося ряда. Электрика, оптическая кассета, крепёж и теплоотвод требуют разработки."},
   bellE27: {
     name: "E27 · три кастомные лампы · проект",
     type: "bulb",
@@ -289,6 +293,7 @@ export const mounts = {
 };
 
 export const fittingSources = {
+  ...podModules,
   ...customE27,
   square50: {
     name: "Samsung Square 50 · 4000 K",

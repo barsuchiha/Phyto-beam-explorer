@@ -15,6 +15,7 @@ export function fixtureWallMount(model, pose) {
 
 // Use the same CAD parts for the drawing and the wall-clearance envelope.
 export function visibleFixtureMesh(state, mesh) {
+  if (mesh.cutoff && state.podOptic === "original") return false;
   if (/light_output_placeholder/i.test(mesh.name)) return false;
   if (state.model === "G2" && /Reflector_(back|surface)/.test(mesh.name))
     return false;

@@ -1,0 +1,15 @@
+{
+  "length_mm": 1000,
+  "max_width_mm": 136,
+  "max_depth_mm": 92,
+  "shell_wall_mm": 2.5,
+  "slot_width_mm": 24,
+  "slot_length_mm": 940,
+  "led_length_mm": 900,
+  "mount_stations_mm": [150, 850],
+  "pivot_pin_diameter_mm": 6,
+  "rear_hanging_thread_nominal_mm": 8,
+  "stand_fixing_thread_nominal_mm": 6,
+  "transverse_beam_limit_deg": 30,
+  "optic_status": "Envelope only; 30 degrees is a design requirement, not verified photometry"
+}

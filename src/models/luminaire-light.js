@@ -1,3 +1,4 @@
+import { podModules } from "../data/pod1000.js";
 import { luminaires } from "../data/luminaires.js";
 import { customE27 } from "../data/custom-e27.js";
 import { bulbModel } from "./minifermer-bulbs.js";
@@ -39,6 +40,10 @@ export function lightOutput(state, count) {
   if (state.enabled === false) {
     const output = lightOutput({ ...state, enabled: true }, count);
     return { ...output, fluxes: output.fluxes.map(() => 0), note: "Питание лампы выключено. " + output.note };
+  }
+  if (podModules[state.source]) {
+    const source=podModules[state.source];
+    return {fluxes:source.ppfLevels.map(f=>f*count),curves:Array(3).fill(state.podOptic === "lens" ? 20 : 120),note:source.evidence+(state.podOptic === "lens" ? " Гипотеза линзы: 20° FWHM, 85% пропускания, выходной источник шириной 2,8 мм. Реальная линза и её габариты не подтверждены. Кассета остаётся в трассировке." : " LED: профиль 120° FWHM. Итоговый пучок формирует реальная поглощающая кассета CAD, а не обрезка функции яркости.")};
   }
   if (customE27[state.source]) {
     const source = customE27[state.source];
@@ -155,8 +160,8 @@ export function tracePath(
 ) {
   let o = origin,
     d = direction,
-    weight = 1,
-    absorbed = 0,
+    weight = geometry.fixture?.initialTransmission ?? 1,
+    absorbed = 1 - weight,
     reflections = 0;
   const path = [o];
   for (let bounce = 0; bounce <= maxBounces; bounce++) {

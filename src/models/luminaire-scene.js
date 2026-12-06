@@ -1,3 +1,4 @@
+import { podFixture } from "./pod-optics.js";
 import { bellflowerFixture } from "./bellflower-optics.js";
 import { luminaires, mounts, fittingSources } from "../data/luminaires.js";
 import {
@@ -94,15 +95,15 @@ export function buildLuminaireScene(state, pose) {
   const sources =
     olive?.sources ??
     rawSources.map((s) => {
-      const n = rotationY([0, 0, -1], s.tilt),
-        u = rotationY([1, 0, 0], s.tilt);
+      const n = s.n ?? rotationY([0, 0, -1], s.tilt),
+        u = s.u ?? rotationY([1, 0, 0], s.tilt);
       // Preserve the original upper mechanical interface when a deeper head is tried.
       const extra = state.mount === "large" ? (mount.body[2] - 26) / 1000 : 0;
       return {
         p: add(add(mul(s.center, 0.001), [0, 0, zShift]), mul(n, extra)),
         n,
         u,
-        v: [0, 1, 0],
+        v: s.v ?? [0, 1, 0],
         tilt: s.tilt,
       };
     });
@@ -123,8 +124,8 @@ export function buildLuminaireScene(state, pose) {
   }
   const rotated = sourceFit(state.mount, state.source).rotated;
   sources.forEach((s) => {
-    s.w = (source.emitterDiameter ?? source.size[rotated ? 1 : 0]) / 1000;
-    s.d = (source.emitterDiameter ?? source.size[rotated ? 0 : 1]) / 1000;
+    s.w = (source.emitterSize?.[0] ?? source.emitterDiameter ?? source.size[rotated ? 1 : 0]) / 1000;
+    s.d = (source.emitterSize?.[1] ?? source.emitterDiameter ?? source.size[rotated ? 0 : 1]) / 1000;
     s.disc = source.type === "bulb";
   });
   const crown = crownGeometry(state),
@@ -275,7 +276,8 @@ export function buildLuminaireScene(state, pose) {
     state,
     leafGeometry,
     lampDistance == null
-      ? [...boards, ...surfaces, ...(olive?.collisionSurfaces ?? [])]
+      ? [...boards, ...surfaces, ...(olive?.collisionSurfaces ?? []),
+          ...(model.pod ? [{a:[0,depth.back,0],b:[0,depth.back,0],c:[0,depth.back,0],d:[0,depth.back,0]}] : [])]
       : [],
     wallMount?.coordinate,
   );
@@ -330,7 +332,7 @@ export function buildLuminaireScene(state, pose) {
     zShift,
     collision,
     olive,
-    fixture: model.innerFinish === "mirror"
+    fixture: model.pod ? podFixture(pose,zShift,lampShift,state.podOptic !== "original",state.podOptic === "lens" ? .85 : 1) : model.innerFinish === "mirror"
       ? bellflowerFixture(pose, zShift, lampShift, model.customE27Controls
         ? { material: state.material, reflectance: state.reflectance / 100 } : {}) : olive?.fixture,
     room,

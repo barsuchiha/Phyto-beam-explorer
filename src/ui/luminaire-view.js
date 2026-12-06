@@ -232,6 +232,7 @@ export function createLuminaireView(host, onLeaf = () => {}) {
     if (close) {
       center = vector(currentScene.sources[0].p);
       size =
+        currentScene.model.pod ? 1.15 :
         currentScene.model.optic === "flex" ||
         currentScene.model.optic === "trough"
           ? 0.9
@@ -413,7 +414,7 @@ export function createLuminaireView(host, onLeaf = () => {}) {
       );
       face.position.z = -0.001;
       group.add(face);
-      if (!s.disc && geometry.source.technology !== "cob") {
+      if (!s.disc && !["cob","pod-led"].includes(geometry.source.technology)) {
         const cols =
             state.source === "compact21" ? 7 : state.source === "mf36" ? 6 : 7,
           rows =
