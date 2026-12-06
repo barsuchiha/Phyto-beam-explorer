@@ -57,6 +57,11 @@ if (requestedSource && sourceFit(state.mount, requestedSource).ok)
 const requestedBeam = new URL(location.href).searchParams.get("beamAngle");
 if (requestedBeam !== null)
   state = changeFitting(state, "beamAngle", requestedBeam);
+for (const name of ["material", "reflectance"]) {
+  const requested = new URL(location.href).searchParams.get(name);
+  if (state.model === "bell03v6" && requested !== null)
+    state = changeFitting(state, name, requested);
+}
 const controls = Object.fromEntries(
   Object.keys(state)
     .map((k) => [k, q(k)])
@@ -138,7 +143,7 @@ function selectModel(model) {
   const url = new URL(location.href);
   url.searchParams.set("model", state.model);
   url.searchParams.delete("source");
-  url.searchParams.delete("beamAngle");
+  for (const name of ["beamAngle", "material", "reflectance"]) url.searchParams.delete(name);
   history.replaceState(null, "", url);
   save();
   render();
@@ -325,8 +330,10 @@ function renderControls(poses, geometry) {
     q("screen-note").textContent += " " + bulbScreenNote;
   hide(
     "material-controls",
-    m.optic === "none" || (m.optic === "cone" && !state.screen),
+    state.model !== "bell03v6" && (m.optic === "none" || (m.optic === "cone" && !state.screen)),
   );
+  q("material-label").textContent = state.model === "bell03v6" ? "Внутренняя поверхность стенок" : "Поверхность экрана";
+  hide("finish-note", state.model !== "bell03v6");
   hide("reflectance-field", state.material === "absorb");
   hide("no-screen", m.optic !== "none");
   q("no-screen").textContent = state.mount === "bellE27"
@@ -337,6 +344,11 @@ function renderControls(poses, geometry) {
   if (source.prototype)
     q("fit").textContent += ` · PPF ≈ ${fmt(source.ppfLevels[1])} мкмоль/с · расчётный проект`;
   q("model-note").textContent = `${m.reference}. ${m.note}`;
+  if (state.model === "bell03v6")
+    q("model-note").textContent = q("model-note").textContent.replace(
+      "Внутренняя поверхность плафона зеркальная; отражение 90% — расчётное допущение.",
+      `Внутренняя поверхность стенок: ${{mirror:"зеркальная", diffuse:"матовая отражающая", absorb:"поглощающая"}[state.material]}; отражение ${state.material === "absorb" ? 0 : state.reflectance}% — расчётное допущение.`);
+
   q("mount-note").textContent = mounts[state.mount].note;
   q("source-note").replaceChildren(
     document.createTextNode((state.model === "bell03v6"
@@ -376,7 +388,8 @@ function renderControls(poses, geometry) {
       sourceLink.rel = "noopener";
       sourceLink.textContent = s.name;
       sourceLink.title = state.model === "bell03v6" && s.prototype
-        ? s.evidence.replace("пучок 60°", `пучок ${state.beamAngle}°`) : s.evidence;
+        ? s.evidence.replace("пучок 60°", `пучок ${state.beamAngle}°`)
+          .replace("зеркальные стенки трассируются отдельно", "стенки трассируются с выбранной внутренней поверхностью") : s.evidence;
       tr.firstChild.replaceChildren(sourceLink);
       tr.lastChild.className = fit.ok ? "fit-ok" : "fit-no";
       return tr;
@@ -670,13 +683,13 @@ for (const [name, control] of Object.entries(controls))
     if (name === "plantTurn" && latestGeometry)
       state = { ...state, windowWallY: latestGeometry.window.y };
     state = changeFitting(state, name, value);
-    if (["source", "beamAngle"].includes(name)) {
+    if (["source", "beamAngle", "material", "reflectance"].includes(name)) {
       const url = new URL(location.href);
       url.searchParams.set("model", state.model);
       url.searchParams.set("source", state.source);
-      if (state.model === "bell03v6")
-        url.searchParams.set("beamAngle", state.beamAngle);
-      else url.searchParams.delete("beamAngle");
+      for (const setting of ["beamAngle", "material", "reflectance"])
+        if (state.model === "bell03v6") url.searchParams.set(setting, state[setting]);
+        else url.searchParams.delete(setting);
       history.replaceState(null, "", url);
     }
     if (["tariff", "driverEfficiency", "cooling", "ambient"].includes(name)) {

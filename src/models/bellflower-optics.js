@@ -36,16 +36,18 @@ export function bellflowerTemplate(pose) {
   return result;
 }
 
-export function bellflowerFixture(pose, zShift, yShift) {
+export function bellflowerFixture(pose, zShift, yShift, finish = {}) {
+  const material = finish.material ?? "mirror";
+  const reflectance = material === "absorb" ? 0 : finish.reflectance ?? BELLFLOWER_REFLECTANCE;
   const template = bellflowerTemplate(pose);
   return {
     hit(origin, direction, limit = Infinity) {
       const hit = hitLeaves(template.bvh, sub(origin, [0, yShift, zShift]), direction, limit);
       if (!hit) return null;
       const t = template.triangles[hit.patch];
-      const mirror = t.inward && dot(direction, t.n) < 0;
-      return { distance:hit.distance, n:t.n, kind:mirror ? "screen" : "housing",
-        material:"mirror", reflectance:BELLFLOWER_REFLECTANCE };
+      const cavity = t.inward && dot(direction, t.n) < 0;
+      return { distance:hit.distance, n:t.n, kind:cavity ? "screen" : "housing",
+        material, reflectance };
     },
   };
 }

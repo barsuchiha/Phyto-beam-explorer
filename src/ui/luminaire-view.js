@@ -319,9 +319,11 @@ export function createLuminaireView(host, onLeaf = () => {}) {
           new T.Color(...m.color.slice(0, 3)),
           m.color[3] < 1 ? { transparent: true, opacity: m.opacity ?? 0.4 } : {},
         );
-      const mesh = new T.Mesh(g, finish?.inner.length ? [exterior, material(0xffffff, {
-        metalness: 1, roughness: 0.025, side: T.FrontSide,
-        envMap: mirrorEnvironment.texture, envMapIntensity: 1,
+      const innerFinish = state.model === "bell03v6" ? state.material : "mirror";
+      const mesh = new T.Mesh(g, finish?.inner.length ? [exterior, material(innerFinish === "absorb" ? 0x151515 : 0xffffff, {
+        metalness: innerFinish === "mirror" ? 1 : 0,
+        roughness: innerFinish === "mirror" ? 0.025 : 1, side: T.FrontSide,
+        ...(innerFinish === "mirror" ? { envMap: mirrorEnvironment.texture, envMapIntensity: 1 } : {}),
       })] : exterior);
       mesh.position.z = geometry.zShift;
       modelGroup.add(mesh);
@@ -518,7 +520,7 @@ export function createLuminaireView(host, onLeaf = () => {}) {
         0xf3efcd,
       ),
     );
-    if (geometry.model.innerFinish === "mirror") {
+    if (geometry.model.innerFinish === "mirror" && (state.model !== "bell03v6" || state.material === "mirror")) {
       modelGroup.visible = false;
       mirrorCamera.position.copy(vector(geometry.sources[0].p));
       mirrorCamera.update(renderer, scene);

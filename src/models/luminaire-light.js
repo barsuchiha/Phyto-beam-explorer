@@ -46,7 +46,9 @@ export function lightOutput(state, count) {
     return {
       fluxes: source.ppfLevels.map(f => f * count),
       curves: [angle, angle, angle],
-      note: source.evidence.replace("пучок 60°", `пучок ${angle}°`) + " Штатное диммирование не задано: для сравнения все три лампы работают на своей полной мощности.",
+      note: source.evidence.replace("пучок 60°", `пучок ${angle}°`)
+        .replace("зеркальные стенки трассируются отдельно", state.model === "bell03v6"
+          ? "стенки трассируются с выбранной внутренней поверхностью" : "зеркальные стенки трассируются отдельно") + " Штатное диммирование не задано: для сравнения все три лампы работают на своей полной мощности.",
     };
   }
   if (cobSources[state.source]) {
