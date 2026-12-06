@@ -1,39 +1,89 @@
 {
-  "analytical_full_transverse_bound_deg": 48.94743763808931,
-  "example_tolerance_bound_deg": 49.90302448839361,
+  "analytical_full_transverse_bounds_deg": {
+    "30": 29.02211900033814,
+    "50": 48.94743763808931
+  },
   "comparisons": [
     {
       "model": "podFloor",
+      "beam": 30,
       "optic": "original",
       "target_difference_pp": -0.07987815113089103,
       "ppfd_relative_difference": 0.0020570290730540296
     },
     {
       "model": "podFloor",
+      "beam": 30,
+      "optic": "cutoff",
+      "target_difference_pp": 0.037084406571269435,
+      "ppfd_relative_difference": 0.002634901951904136
+    },
+    {
+      "model": "podFloor",
+      "beam": 30,
+      "optic": "lens",
+      "target_difference_pp": 0.03590141442746386,
+      "ppfd_relative_difference": 0.0005770794211328511
+    },
+    {
+      "model": "podFloor",
+      "beam": 50,
+      "optic": "original",
+      "target_difference_pp": -0.07987815113089103,
+      "ppfd_relative_difference": 0.0020570290730540296
+    },
+    {
+      "model": "podFloor",
+      "beam": 50,
       "optic": "cutoff",
       "target_difference_pp": -0.05880978645882995,
       "ppfd_relative_difference": 0.0021627569922490716
     },
     {
       "model": "podFloor",
+      "beam": 50,
       "optic": "lens",
       "target_difference_pp": -0.07546187100143653,
       "ppfd_relative_difference": 0.0009218488357006943
     },
     {
       "model": "podPendant",
+      "beam": 30,
       "optic": "original",
       "target_difference_pp": -0.028821815667062767,
       "ppfd_relative_difference": 0.0007422588775217306
     },
     {
       "model": "podPendant",
+      "beam": 30,
+      "optic": "cutoff",
+      "target_difference_pp": 0.037084406571269435,
+      "ppfd_relative_difference": 0.002634901951904136
+    },
+    {
+      "model": "podPendant",
+      "beam": 30,
+      "optic": "lens",
+      "target_difference_pp": 0.03590141442746386,
+      "ppfd_relative_difference": 0.0005770794211328511
+    },
+    {
+      "model": "podPendant",
+      "beam": 50,
+      "optic": "original",
+      "target_difference_pp": -0.028821815667062767,
+      "ppfd_relative_difference": 0.0007422588775217306
+    },
+    {
+      "model": "podPendant",
+      "beam": 50,
       "optic": "cutoff",
       "target_difference_pp": -0.05880978645882995,
       "ppfd_relative_difference": 0.0021627569922490716
     },
     {
       "model": "podPendant",
+      "beam": 50,
       "optic": "lens",
       "target_difference_pp": -0.07546187100143653,
       "ppfd_relative_difference": 0.0009218488357006943

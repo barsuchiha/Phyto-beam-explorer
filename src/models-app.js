@@ -62,6 +62,9 @@ for (const name of ["material", "reflectance"]) {
   if (luminaires[state.model].customE27Controls && requested !== null)
     state = changeFitting(state, name, requested);
 }
+const requestedPodBeam = new URL(location.href).searchParams.get("podBeam");
+if (luminaires[state.model].pod && requestedPodBeam !== null)
+  state = changeFitting(state,"podBeam",requestedPodBeam);
 const requestedPodOptic = new URL(location.href).searchParams.get("podOptic");
 if (luminaires[state.model].pod && requestedPodOptic !== null)
   state = changeFitting(state,"podOptic",requestedPodOptic);
@@ -146,7 +149,7 @@ function selectModel(model) {
   const url = new URL(location.href);
   url.searchParams.set("model", state.model);
   url.searchParams.delete("source");
-  for (const name of ["beamAngle", "material", "reflectance", "podOptic"]) url.searchParams.delete(name);
+  for (const name of ["beamAngle", "material", "reflectance", "podOptic", "podBeam"]) url.searchParams.delete(name);
   history.replaceState(null, "", url);
   save();
   render();
@@ -226,6 +229,7 @@ function renderControls(poses, geometry) {
   );
   hide("pod-field", !m.pod);
   q("podOptic").disabled = !m.pod;
+  q("podBeam").disabled = !m.pod || state.podOptic === "original";
   hide("beam-field", !luminaires[state.model].customE27Controls);
   q("beamAngle").disabled = !luminaires[state.model].customE27Controls;
   q("beam-note").textContent = "Угол по половине максимума (FWHM). Мощность и общий PPF выбранной лампочки сохраняются; меняется распределение света. Проектная оптика, не измерение. " +
@@ -690,15 +694,16 @@ for (const [name, control] of Object.entries(controls))
     if (name === "plantTurn" && latestGeometry)
       state = { ...state, windowWallY: latestGeometry.window.y };
     state = changeFitting(state, name, value);
-    if (["source", "beamAngle", "material", "reflectance", "podOptic"].includes(name)) {
+    if (["source", "beamAngle", "material", "reflectance", "podOptic", "podBeam"].includes(name)) {
       const url = new URL(location.href);
       url.searchParams.set("model", state.model);
       url.searchParams.set("source", state.source);
       for (const setting of ["beamAngle", "material", "reflectance"])
         if (luminaires[state.model].customE27Controls) url.searchParams.set(setting, state[setting]);
         else url.searchParams.delete(setting);
-      if (luminaires[state.model].pod) url.searchParams.set("podOptic", state.podOptic);
-      else url.searchParams.delete("podOptic");
+      for (const setting of ["podOptic","podBeam"])
+        if (luminaires[state.model].pod) url.searchParams.set(setting,state[setting]);
+        else url.searchParams.delete(setting);
       history.replaceState(null, "", url);
     }
     if (["tariff", "driverEfficiency", "cooling", "ambient"].includes(name)) {

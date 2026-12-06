@@ -1,10 +1,26 @@
 {
-  "podFloor": {
-    "parts": 27,
-    "cassette_clashes": []
-  },
-  "podPendant": {
-    "parts": 23,
-    "cassette_clashes": []
-  }
+  "podFloor": [
+    {
+      "beam": 30,
+      "parts": 27,
+      "cassette_clashes": []
+    },
+    {
+      "beam": 50,
+      "parts": 27,
+      "cassette_clashes": []
+    }
+  ],
+  "podPendant": [
+    {
+      "beam": 30,
+      "parts": 23,
+      "cassette_clashes": []
+    },
+    {
+      "beam": 50,
+      "parts": 23,
+      "cassette_clashes": []
+    }
+  ]
 }

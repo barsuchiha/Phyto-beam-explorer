@@ -59,6 +59,7 @@ export const modelDefaults = {
   sourceCurrent: 350,
   beamAngle: 60,
   podOptic: "cutoff",
+  podBeam: 30,
   tariff: 8.9,
   driverEfficiency: 90,
   cooling: "shared-05",
@@ -130,6 +131,7 @@ export function normalizeFitting(input = {}) {
     ? Number(s.sourceCurrent) : 350;
   s.beamAngle = m.customE27Controls && [30, 40, 60].includes(Number(s.beamAngle))
     ? Number(s.beamAngle) : 60;
+  s.podBeam = [30,50].includes(Number(s.podBeam)) ? Number(s.podBeam) : 30;
   s.podOptic = ["original", "lens"].includes(s.podOptic) ? s.podOptic : "cutoff";
   s.tariff = clamp(s.tariff, 0, 100, 8.9);
   s.driverEfficiency = clamp(s.driverEfficiency, 50, 100, 90);

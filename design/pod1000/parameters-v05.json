@@ -1,0 +1,13 @@
+{
+  "iteration": "v05",
+  "body_slot_width_mm": 42,
+  "body_slot_length_mm": 940,
+  "emitter_width_mm": 2.8,
+  "led_length_mm": 900,
+  "cassette_wall_mm": 1.5,
+  "variants": [
+    {"beam_limit_full_deg": 30, "cassette_aperture_mm": 6, "cassette_depth_mm": 17},
+    {"beam_limit_full_deg": 50, "cassette_aperture_mm": 10.4, "cassette_depth_mm": 14.5}
+  ],
+  "note": "Same 42mm body opening and LED power in both modes. Ideal absorbing walls; reflected-light sensitivity reported separately."
+}

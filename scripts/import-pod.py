@@ -1,54 +1,54 @@
-"""Import both approved mounting modes; add a removable absorbing cutoff cassette.
-The cassette bounds transverse rays geometrically; it is not a designed TIR lens.
-"""
+"""One wide pod body, two removable CAD cassettes for 30/50 degree studies."""
 from pathlib import Path
 import json,hashlib
 from build123d import *
-ROOT=Path(__file__).resolve().parents[1]
-SOURCE=ROOT/'design/pod1000'
-C=json.loads((SOURCE/'parameters-v04.json').read_text())
-half=C['cassette_aperture_mm']/2;depth=C['cassette_depth_mm'];wall=C['cassette_wall_mm'];slot=C['body_slot_width_mm']
+ROOT=Path(__file__).resolve().parents[1];SOURCE=ROOT/'design/pod1000'
+C=json.loads((SOURCE/'parameters-v05.json').read_text());slot=C['body_slot_width_mm'];wall=C['cassette_wall_mm']
 def one(s):
  ss=s.solids();assert len(ss)==1;return ss[0]
 def b(x,y,z,at,name):
  s=Solid.make_box(x,y,z,Plane(origin=at));s.label=name;s.color=Color(.05,.055,.05,1);return s
-cassette=[b(wall,depth+.1,900,(-half-wall,-.1,50),'Cutoff_left'),b(wall,depth+.1,900,(half,-.1,50),'Cutoff_right'),
- b(2*(half+wall),depth+.1,1,(-half-wall,-.1,49),'Cutoff_end_low'),b(2*(half+wall),depth+.1,1,(-half-wall,-.1,950),'Cutoff_end_high')]
-def mesh(body):
+def cassette(v):
+ half=v['cassette_aperture_mm']/2;depth=v['cassette_depth_mm'];beam=v['beam_limit_full_deg']
+ return [b(wall,depth+.1,900,(-half-wall,-.1,50),f'Cutoff_{beam}_left'),b(wall,depth+.1,900,(half,-.1,50),f'Cutoff_{beam}_right'),
+ b(2*(half+wall),depth+.1,1,(-half-wall,-.1,49),f'Cutoff_{beam}_end_low'),b(2*(half+wall),depth+.1,1,(-half-wall,-.1,950),f'Cutoff_{beam}_end_high')]
+def mesh(body,beam=0):
  points,triangles=body.tessellate(.35,.25);c=[round(v,3) for v in body.color]
- return dict(name=body.label,color=c,v=[round(v*10) for p in points for v in p],t=[i for t in triangles for i in t],opacity=c[3],cutoff='Cutoff_' in body.label)
+ return dict(name=body.label,color=c,v=[round(v*10) for p in points for v in p],t=[i for t in triangles for i in t],opacity=c[3],cutoff=bool(beam),podBeam=beam)
 manifest={};report={}
 for model,file,kind in [('podFloor','Pod_1000_vertical_stand','vertical'),('podPendant','Pod_1000_horizontal_suspension','horizontal')]:
  original=list(import_step(SOURCE/(file+'_v02.step')).children)
- parts=[p for p in original if not ('04_Linear' in p.label or '05_Black_internal' in p.label)]
- # Widen the body opening as well, so it does not choke the 50-degree cassette.
- shell=parts[0];color=shell.color;label=shell.label
+ base=[p for p in original if not ('04_Linear' in p.label or '05_Black_internal' in p.label)]
+ shell=base[0];color=shell.color;label=shell.label
  cutter=Solid.make_box(slot,80,940,Plane(origin=(-slot/2,0,180))) if kind=='vertical' else Solid.make_box(slot,940,80,Plane(origin=(-slot/2,-470,1520)))
- parts[0]=one(shell.cut(cutter));parts[0].color=color;parts[0].label=label
- for c in cassette:
-  q=c.translate((0,0,150)) if kind=='vertical' else c.rotate(Axis.X,-90).translate((0,-500,1600))
-  q.label=c.label;q.color=c.color;parts.append(q)
- # The floor lamp stands behind the plant and points away from the back wall.
- if kind=='vertical':
-  moved=[]
-  for p in parts:
-   q=p.rotate(Axis.Z,180).translate((0,600,0));q.label=p.label;q.color=p.color;moved.append(q)
-  parts=moved
-  source=dict(center=[0,600,650],n=[0,-1,0],u=[1,0,0],v=[0,0,-1],tilt=90)
+ base[0]=one(shell.cut(cutter));base[0].color=color;base[0].label=label
+ def transform(p):
+  if kind=='vertical':q=p.rotate(Axis.Z,180).translate((0,600,0))
+  else:q=p
+  q.label=p.label;q.color=p.color;return q
+ base=[transform(p) for p in base]
+ if kind=='vertical':source=dict(center=[0,600,650],n=[0,-1,0],u=[1,0,0],v=[0,0,-1],tilt=90)
  else:source=dict(center=[0,0,1600],n=[0,0,-1],u=[1,0,0],v=[0,1,0],tilt=0)
- archive='design/pod1000/'+file+'_optical_v04.step'
- export_step(Compound(label=model+' - removable 50deg cutoff study',children=parts),ROOT/archive)
- assert all(s.is_valid for s in import_step(ROOT/archive).solids())
- raw=json.dumps([dict(label='Стручок · '+('на стойке' if kind=='vertical' else 'на подвесе'),meshes=[mesh(p) for p in parts],sources=[source])],separators=(',',':'),ensure_ascii=False).encode()
+ meshes=[mesh(p) for p in base];archives={};checks=[]
+ for v in C['variants']:
+  beam=v['beam_limit_full_deg'];extra=[]
+  for c in cassette(v):
+   q=c.translate((0,0,150)) if kind=='vertical' else c.rotate(Axis.X,-90).translate((0,-500,1600));q.label=c.label;q.color=c.color
+   extra.append(transform(q))
+  archive=f'design/pod1000/{file}_optical_v05_{beam}deg.step'
+  export_step(Compound(label=model+f' - {beam}deg removable cassette',children=base+extra),ROOT/archive)
+  assert all(s.is_valid for s in import_step(ROOT/archive).solids())
+  clashes=[]
+  for c in extra:
+   for p in base:
+    common=c.intersect(p);vol=sum(s.volume for s in common.solids()) if common else 0
+    if vol>.05:clashes.append([c.label,p.label,vol])
+  assert not clashes,clashes
+  archives[str(beam)]=archive;checks.append(dict(beam=beam,parts=len(base+extra),cassette_clashes=clashes))
+  meshes.extend(mesh(p,beam) for p in extra)
+ raw=json.dumps([dict(label='Стручок · '+('на стойке' if kind=='vertical' else 'на подвесе'),meshes=meshes,sources=[source])],separators=(',',':'),ensure_ascii=False).encode()
  name=model+'-'+hashlib.sha256(raw).hexdigest()[:12]+'.json';(ROOT/'data/cad'/name).write_bytes(raw)
- manifest[model]=dict(file=name,archive=archive)
- clashes=[]
- for c in parts[-4:]:
-  for p in parts[:-4]:
-   common=c.intersect(p);vol=sum(s.volume for s in common.solids()) if common else 0
-   if vol>.05:clashes.append([c.label,p.label,vol])
- assert not clashes,clashes
- report[model]=dict(parts=len(parts),cassette_clashes=clashes)
+ manifest[model]=dict(file=name,archive=archives['30'],archives=archives);report[model]=checks
 (ROOT/'src/data/pod-assets.js').write_text('/* Generated by scripts/import-pod.py */\nexport const podAssets = '+json.dumps(manifest,indent=2)+';\n')
 (ROOT/'design/pod1000/cassette-checks.json').write_text(json.dumps(report,indent=2)+'\n')
 print(manifest,report)

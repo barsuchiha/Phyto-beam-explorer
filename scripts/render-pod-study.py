@@ -11,6 +11,7 @@ for model,offset in [('podFloor',-.35),('podPendant',.35)]:
  pose=json.loads((ROOT/'data/cad'/assets[model]['file']).read_text())[0]
  col=bpy.data.collections.new(model);scene.collection.children.link(col)
  for m in pose['meshes']:
+  if m.get('podBeam',0) not in [0,30]:continue
   vertices=[tuple(m['v'][i+j]/10000+(offset if j==0 else 0) for j in range(3)) for i in range(0,len(m['v']),3)]
   faces=[m['t'][i:i+3] for i in range(0,len(m['t']),3)]
   mesh=bpy.data.meshes.new(m['name']);mesh.from_pydata(vertices,[],faces);mesh.validate();mesh.update()
