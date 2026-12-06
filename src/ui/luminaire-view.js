@@ -1,3 +1,4 @@
+import { customE27Body } from "./custom-e27-body.js";
 import { bellflowerTemplate } from "../models/bellflower-optics.js";
 import * as T from "../vendor/three.module.min.js";
 import { miniFermerBody } from "./bulb-mesh.js";
@@ -335,7 +336,9 @@ export function createLuminaireView(host, onLeaf = () => {}) {
           vector(mul(s.n, -1)),
         ),
       );
-      if (geometry.mount.type === "bulb") {
+      if (geometry.source.technology === "custom-e27") {
+        group.add(customE27Body(geometry.source));
+      } else if (geometry.mount.type === "bulb") {
         const length =
           (geometry.source.size[2] ?? geometry.source.drawHeight) / 1000;
         const r = s.w / 2;

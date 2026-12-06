@@ -123,8 +123,8 @@ export function buildLuminaireScene(state, pose) {
   }
   const rotated = sourceFit(state.mount, state.source).rotated;
   sources.forEach((s) => {
-    s.w = source.size[rotated ? 1 : 0] / 1000;
-    s.d = source.size[rotated ? 0 : 1] / 1000;
+    s.w = (source.emitterDiameter ?? source.size[rotated ? 1 : 0]) / 1000;
+    s.d = (source.emitterDiameter ?? source.size[rotated ? 0 : 1]) / 1000;
     s.disc = source.type === "bulb";
   });
   const crown = crownGeometry(state),

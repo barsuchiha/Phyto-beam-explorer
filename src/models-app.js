@@ -51,6 +51,9 @@ try {
 const requestedModel = new URL(location.href).searchParams.get("model");
 if (requestedModel && Object.hasOwn(luminaires, requestedModel))
   state = changeFitting(state, "model", requestedModel);
+const requestedSource = new URL(location.href).searchParams.get("source");
+if (requestedSource && sourceFit(state.mount, requestedSource).ok)
+  state = changeFitting(state, "source", requestedSource);
 const controls = Object.fromEntries(
   Object.keys(state)
     .map((k) => [k, q(k)])
@@ -131,6 +134,7 @@ function selectModel(model) {
   renderModelPicker();
   const url = new URL(location.href);
   url.searchParams.set("model", state.model);
+  url.searchParams.delete("source");
   history.replaceState(null, "", url);
   save();
   render();
@@ -319,8 +323,13 @@ function renderControls(poses, geometry) {
   );
   hide("reflectance-field", state.material === "absorb");
   hide("no-screen", m.optic !== "none");
+  q("no-screen").textContent = state.mount === "bellE27"
+    ? "Лампа утоплена на 70 мм. Для сравнения переключайте 8 / 16 / 24 Вт, сохраняя высоту и растение. Все три E27 — расчётные проекты."
+    : "Для этой конструкции дополнительный экран не предусмотрен.";
   q("fit").textContent =
     `${source.size[0]} × ${source.size[1]}${source.size[2] ? " × " + source.size[2] : ""} мм · ${sourceFit(state.mount, state.source).ok ? "входит по посадочному габариту" : "не входит"}${source.size[2] === null ? " · толщина/длина не подтверждена" : ""}`;
+  if (source.prototype)
+    q("fit").textContent += ` · PPF ≈ ${fmt(source.ppfLevels[1])} мкмоль/с · расчётный проект`;
   q("model-note").textContent = `${m.reference}. ${m.note}`;
   q("mount-note").textContent = mounts[state.mount].note;
   q("source-note").replaceChildren(
@@ -653,6 +662,12 @@ for (const [name, control] of Object.entries(controls))
     if (name === "plantTurn" && latestGeometry)
       state = { ...state, windowWallY: latestGeometry.window.y };
     state = changeFitting(state, name, value);
+    if (name === "source") {
+      const url = new URL(location.href);
+      url.searchParams.set("model", state.model);
+      url.searchParams.set("source", state.source);
+      history.replaceState(null, "", url);
+    }
     if (["tariff", "driverEfficiency", "cooling", "ambient"].includes(name)) {
       renderSourceBudget(state, latestGeometry, latestResult);
       save();

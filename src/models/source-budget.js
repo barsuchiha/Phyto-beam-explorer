@@ -1,3 +1,4 @@
+import { customE27 } from "../data/custom-e27.js";
 import { cobSources, sourceSpecs, coolingScenarios } from "../data/source-specs.js";
 import { hardware } from "./hardware.js";
 import { mini36Model } from "./mini36.js";
@@ -14,7 +15,8 @@ export function sourcePoint(id, current = 350) {
     if (!point) throw new RangeError(`No source data at ${current} mA`);
     watts = current * point.voltage / 1000;
     fluxes = [point.ppf, point.ppf, point.ppf];
-  } else if (cobSources[id]) fluxes = cobSources[id].ppfLevels;
+  } else if (customE27[id]) fluxes = customE27[id].ppfLevels;
+  else if (cobSources[id]) fluxes = cobSources[id].ppfLevels;
   else if (id === "mf36") fluxes = mini36Model.output(id, 1, 100).fluxes;
   else if (estimateModel.modules[id]) fluxes = estimateModel.output(id).fluxes;
   else if (bulbModel.modules[id]) fluxes = bulbModel.output(id, 1).fluxes;

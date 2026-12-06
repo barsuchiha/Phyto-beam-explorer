@@ -7,7 +7,9 @@
 | Колокольчик № 1 · прозрачная вставка | [Открыть](https://barsuchiha.github.io/Phyto-beam-explorer/models.html?model=bell01) | [Скачать](Bellflower_01_Clear.step) | [Посмотреть](Bellflower_01_Clear.png) |
 | Колокольчик № 2 · 35° | [Открыть](https://barsuchiha.github.io/Phyto-beam-explorer/models.html?model=bell02) | [Скачать](Bellflower_4_Facets.step) | [Посмотреть](Bellflower_4_Facets.png) |
 | Колокольчик № 3 · 25° | [Открыть](https://barsuchiha.github.io/Phyto-beam-explorer/models.html?model=bell03) | [Скачать](Bellflower_4_Facets.step) | [Посмотреть](Bellflower_4_Facets.png) |
-| Колокольчик № 1 · адаптер v6 | [Открыть](https://barsuchiha.github.io/Phyto-beam-explorer/models.html?model=bell01v6) | [Скачать](Bellflower_01_Adapter_v6.step) | [Посмотреть](Bellflower_01_Adapter_v6.png) |
+| Колокольчик № 1 · адаптер v6 | [Открыть](https://barsuchiha.github.io/Phyto-beam-explorer/models.html?model=bell01v6) | [Скачать](Bellflower_01_E27_70mm.step) | [Исходный высокий вариант](Bellflower_01_Adapter_v6.png) |
 | Синий колокольчик · адаптер v6 | [Открыть](https://barsuchiha.github.io/Phyto-beam-explorer/models.html?model=bluebellv6) | [Скачать](Bluebell_Adapter_v6.step) | [Посмотреть](Bluebell_Adapter_v6.png) |
 
 Обе сборки используют адаптер v6 в исходном масштабе. Размеры источника и его положение внутри плафона приняты для примерки. Внутренние поверхности всех пяти плафонов зеркальные. В примерочной учитываются отражения от внутренней CAD-поверхности и затенение непрозрачным корпусом. Коэффициент зеркального отражения 90% — допущение, а не измерение покрытия. Прозрачные вставки и опаловый рассеиватель сохранены; их пропускание и рассеяние пока не откалиброваны и в расчёте не учитываются. STEP и рендеры показывают исходную геометрию; покрытие задано в примерочной.
+
+Для «Колокольчика № 1 · адаптер v6» добавлены [три кастомные E27: 8 / 16 / 24 Вт](custom-e27.md). Это расчётные проекты; светящееся окно находится на 70 мм выше нижнего края прозрачной чаши. Нижняя часть плафона укорочена, верхняя посадка адаптера сохранена.

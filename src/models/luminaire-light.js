@@ -1,3 +1,4 @@
+import { customE27 } from "../data/custom-e27.js";
 import { bulbModel } from "./minifermer-bulbs.js";
 import { buildLeafBVH, hitLeaves } from "./leaf-bvh.js";
 import { hardware } from "./hardware.js";
@@ -37,6 +38,14 @@ export function lightOutput(state, count) {
   if (state.enabled === false) {
     const output = lightOutput({ ...state, enabled: true }, count);
     return { ...output, fluxes: output.fluxes.map(() => 0), note: "Питание лампы выключено. " + output.note };
+  }
+  if (customE27[state.source]) {
+    const source = customE27[state.source];
+    return {
+      fluxes: source.ppfLevels.map(f => f * count),
+      curves: [source.angle, source.angle, source.angle],
+      note: source.evidence + " Штатное диммирование не задано: для сравнения все три лампы работают на своей полной мощности.",
+    };
   }
   if (cobSources[state.source]) {
     const source = cobSources[state.source];

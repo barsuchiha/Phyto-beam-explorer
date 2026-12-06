@@ -59,8 +59,8 @@ export function fixtureDepth(state, pose, geometry) {
     const bulb = geometry.source.type === "bulb";
     const enlarged = ["large", "pendantPanel"].includes(state.mount);
     if (!bulb && !enlarged) continue;
-    const w = bulb ? s.w : geometry.mount.body[0] / 1000 + 0.02;
-    const d = bulb ? s.d : geometry.mount.body[1] / 1000;
+    const w = bulb ? geometry.source.size[0] / 1000 : geometry.mount.body[0] / 1000 + 0.02;
+    const d = bulb ? geometry.source.size[1] / 1000 : geometry.mount.body[1] / 1000;
     const h = bulb
       ? (geometry.source.size[2] ?? geometry.source.drawHeight) / 1000 + 0.045
       : 0.09;

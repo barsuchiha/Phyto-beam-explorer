@@ -1,3 +1,4 @@
+import { customE27 } from "./custom-e27.js";
 // Electrical inputs from plant-lamp-simple.html, imported 2026-11-16.
 // PPF for existing sources remains owned by the project's optical models.
 export const cobSources = {
@@ -42,6 +43,10 @@ const samsung = {
   powerNote: "Мощность платы = выбранный ток × типичное напряжение из таблицы LED-Tech. Потери внешнего питания учитываются отдельно.",
 };
 export const sourceSpecs = {
+  ...Object.fromEntries(Object.entries(customE27).map(([id, s]) => [id, {
+    ...fixture(s.watts, `${s.ledCount} × 2,67 В × 55 мА / 90% КПД драйвера. Расчётное потребление из сети; встроенное питание уже включено, не замер.`),
+    prototype: true,
+  }])),
   square50: samsung,
   compact21: samsung,
   linear98: samsung,

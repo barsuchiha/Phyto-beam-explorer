@@ -10,17 +10,19 @@ export function sourceFit(mountId, sourceId) {
     return { ok: false, reason: "Нужно отдельное крепление для линейного светильника" };
   if (!mount || !source || mount.type !== source.type)
     return { ok: false, reason: "Другой тип крепления" };
+  if (source.mounts && !source.mounts.includes(mountId))
+    return { ok: false, reason: "Кастомная E27 рассчитана для Колокольчика № 1 с адаптером" };
   if (mount.sources && !mount.sources.includes(sourceId))
     return {
       ok: false,
-      reason: "Для этой кассеты предусмотрены две узкие COMPACT 21",
+      reason: mountId === "bellE27" ? "Для этой сборки предусмотрены три кастомные E27" : "Для этой кассеты предусмотрены две узкие COMPACT 21",
     };
   if (mount.type === "bulb")
     return {
       ok: source.size[0] <= mount.maxDiameter,
       reason:
         source.size[0] <= mount.maxDiameter
-          ? "Открытый подвес E27; высота и масса проверяются отдельно"
+          ? mountId === "bellE27" ? "Габаритный макет E27; охлаждение и патрон требуют проверки" : "Открытый подвес E27; высота и масса проверяются отдельно"
           : `Диаметр ${source.size[0]} мм превышает габарит примерки ${mount.maxDiameter} мм`,
       rotated: false,
     };

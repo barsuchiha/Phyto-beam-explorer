@@ -1,3 +1,4 @@
+import { customE27 } from "./custom-e27.js";
 import { minifermerBulbs, bulbScreenNote } from "./minifermer-bulbs.js";
 import { cobSources } from "./source-specs.js";
 
@@ -23,8 +24,8 @@ const bellflowers = {
   bell01v6: {
     name: "Колокольчик № 1 · адаптер v6",
     reference: "Серия «Колокольчик»",
-    note: "Плафон с прозрачной чашей и байонетом. Адаптер v6 в исходном размере. Высота без кабеля 543 мм.",
-    mounts: ["bellV6"],
+    note: "Прозрачная чаша, байонет и адаптер v6. Светящееся окно лампы на 70 мм выше нижнего края чаши. Ширина плафона 371 мм, высота без кабеля 259 мм. Переключайте E27 8 / 16 / 24 Вт при одинаковом положении растения.",
+    mounts: ["bellE27"],
   },
   bluebellv6: {
     name: "Синий колокольчик · адаптер v6",
@@ -205,6 +206,14 @@ export const luminaires = {
 };
 
 export const mounts = {
+  bellE27: {
+    name: "E27 · три кастомные лампы · проект",
+    type: "bulb",
+    maxDiameter: 110,
+    margin: 0,
+    sources: Object.keys(customE27),
+    note: "Три габаритных макета E27: Ø65 / 80 / 100 мм, длина 144 мм. Светящееся окно у всех на одной высоте — 70 мм до нижнего края прозрачной чаши. Посадка патрона, изоляция и охлаждение ещё не проверены.",
+  },
   bellCob: {
     name: "Компактная плата · примерка",
     type: "panel",
@@ -264,6 +273,7 @@ export const mounts = {
 };
 
 export const fittingSources = {
+  ...customE27,
   square50: {
     name: "Samsung Square 50 · 4000 K",
     type: "panel",

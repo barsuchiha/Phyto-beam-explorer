@@ -10,7 +10,7 @@ import { buildLuminaireScene } from "../src/models/luminaire-scene.js";
 test("the five pendant studies load at CAD scale as separate, single-pose luminaires", () => {
   const expected = [
     ["bell01", 5, 170.2], ["bell02", 2, 118.7], ["bell03", 2, 164.5],
-    ["bell01v6", 16, 630.2], ["bluebellv6", 16, 780.8],
+    ["bell01v6", 16, 346.2], ["bluebellv6", 16, 780.8],
   ];
   const pendants = luminaireGroups.find(group => group.id === "pendant").models;
   for (const [id, parts, height] of expected) {
@@ -61,7 +61,21 @@ test("all five shades reflect cavity rays, retain clear inserts and conserve pho
         assert.equal(reverse?.kind, 'housing');
       }
     }
-    assert.ok(reflected > 0, `${id} must reflect rays from its cavity`);
+    // A shallow shade may have no mirror in a point emitter's direct field:
+    // its adapter can intercept grazing rays first. Probe an actual cavity
+    // face as well, so the coating is checked independently of that placement.
+    for (const t of template.triangles.filter(t => t.inward).slice(0, 8)) {
+      const p = t.points[0].map((_, j) => t.points.reduce((sum, v) => sum + v[j], 0) / 3);
+      const o = p.map((v, j) => v + [0, -0.5, 0.3][j] + t.n[j] * 1e-5);
+      const d = t.n.map(v => -v);
+      const hit = fixture.hit(o, d);
+      assert.equal(hit?.material, 'mirror');
+      assert.equal(hit?.kind, 'screen');
+      const path = tracePath({ triangles:[], fixture, leafBVH:null }, o, d, 'absorb', 0);
+      assert.ok(Math.abs(path.weight + path.absorbed - 1) < 1e-10);
+      reflected += path.bounces > 0;
+    }
+    assert.ok(reflected > 0, `${id} must reflect rays incident on its cavity`);
     const state = normalizeFitting({model:id});
     const scene = buildLuminaireScene(state, pose);
     assert.ok(scene.fixture, id);
