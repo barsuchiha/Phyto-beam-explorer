@@ -11,7 +11,7 @@ export function sourceFit(mountId, sourceId) {
   if (!mount || !source || mount.type !== source.type)
     return { ok: false, reason: "Другой тип крепления" };
   if (source.mounts && !source.mounts.includes(mountId))
-    return { ok: false, reason: "Кастомная E27 рассчитана для Колокольчика № 1 с адаптером" };
+    return { ok: false, reason: "Кастомная E27 рассчитана для компактных колокольчиков с адаптером" };
   if (mount.sources && !mount.sources.includes(sourceId))
     return {
       ok: false,

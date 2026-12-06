@@ -7,12 +7,15 @@ import {normalizeFitting} from '../src/models/fitting.js';
 import {buildLuminaireScene} from '../src/models/luminaire-scene.js';
 import {calculateLuminaire} from '../src/models/luminaire-light.js';
 import {triangleArea} from '../src/models/leaf-geometry.js';
-const [pose]=JSON.parse(readFileSync(new URL('../data/cad/'+cadAssets.bell01v6.file,import.meta.url)));
+const model=process.argv[2] ?? 'bell01v6';
+const output=process.argv[3] ?? 'concentration-checks.json';
+if (!['bell01v6','bell03v6'].includes(model)) throw new Error('Unsupported compact shade');
+const [pose]=JSON.parse(readFileSync(new URL('../data/cad/'+cadAssets[model].file,import.meta.url)));
 const source='customE27_24',saved=customE27[source].angle,rows=[];
 try {
  for (const angle of [120,60]) {
   customE27[source].angle=angle;
-  const state=normalizeFitting({model:'bell01v6',source,install:150,lampDistance:null});
+  const state=normalizeFitting({model,source,install:150,lampDistance:null});
   const scene=buildLuminaireScene(state,pose),p=scene.sources[0].p;
   const center=[p[0],p[1],p[2]-.35],r=.20;
   const point=i=>[center[0]+r*Math.cos(i*2*Math.PI/128),center[1]+r*Math.sin(i*2*Math.PI/128),center[2]];
@@ -27,6 +30,6 @@ try {
    captured_fraction:metric.budget.target,photon_budget_sum:['target','room','screen','housing','residual'].reduce((s,k)=>s+metric.budget[k],0)});
  }
 } finally {customE27[source].angle=saved;}
-writeFileSync(new URL('../design/bellflower/concentration-checks.json',import.meta.url),JSON.stringify({
- assumptions:'Horizontal disk, no window or other leaves. Clear shade transmission/refraction omitted. Hypothetical normalized source profiles.',results:rows},null,2)+'\n');
+writeFileSync(new URL('../design/bellflower/'+output,import.meta.url),JSON.stringify({
+ model, assumptions:'Horizontal disk, no window or other leaves. Any clear shade transmission/refraction is omitted; Sketch 3 has no clear cup. Hypothetical normalized source profiles.',results:rows},null,2)+'\n');
 console.log(rows);

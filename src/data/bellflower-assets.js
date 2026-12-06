@@ -19,5 +19,9 @@ export const bellflowerAssets = {
   "bluebellv6": {
     "file": "bluebellv6-bac8185b8f58.json",
     "archive": "design/bellflower/Bluebell_Adapter_v6.step"
+  },
+  "bell03v6": {
+    "file": "bell03v6-e34204f24be9.json",
+    "archive": "design/bellflower/Bellflower_03_E27_70mm.step"
   }
 };

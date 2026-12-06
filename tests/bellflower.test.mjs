@@ -7,10 +7,10 @@ import { luminaireGroups } from "../src/data/luminaires.js";
 import { normalizeFitting } from "../src/models/fitting.js";
 import { buildLuminaireScene } from "../src/models/luminaire-scene.js";
 
-test("the five pendant studies load at CAD scale as separate, single-pose luminaires", () => {
+test("the pendant studies load at CAD scale as separate, single-pose luminaires", () => {
   const expected = [
     ["bell01", 5, 170.2], ["bell02", 2, 118.7], ["bell03", 2, 164.5],
-    ["bell01v6", 16, 402.9], ["bluebellv6", 16, 780.8],
+    ["bell01v6", 16, 402.9], ["bell03v6", 16, 402.9], ["bluebellv6", 16, 780.8],
   ];
   const pendants = luminaireGroups.find(group => group.id === "pendant").models;
   for (const [id, parts, height] of expected) {
@@ -32,10 +32,10 @@ test("the five pendant studies load at CAD scale as separate, single-pose lumina
   assert.notEqual(cadAssets.bell02.file, cadAssets.bell03.file);
 });
 
-test("all five shades reflect cavity rays, retain clear inserts and conserve photon weight", async () => {
+test("all shades reflect cavity rays, retain clear inserts and conserve photon weight", async () => {
   const { bellflowerTemplate, bellflowerFixture } = await import('../src/models/bellflower-optics.js');
   const { tracePath } = await import('../src/models/luminaire-light.js');
-  for (const id of ['bell01', 'bell02', 'bell03', 'bell01v6', 'bluebellv6']) {
+  for (const id of ['bell01', 'bell02', 'bell03', 'bell01v6', 'bell03v6', 'bluebellv6']) {
     const [pose] = JSON.parse(readFileSync(new URL('../data/cad/' + cadAssets[id].file, import.meta.url)));
     const template = bellflowerTemplate(pose);
     for (const [mesh, groups] of template.groups) {

@@ -1,0 +1,24 @@
+{
+  "model": "bell03v6",
+  "assumptions": "Horizontal disk, no window or other leaves. Any clear shade transmission/refraction is omitted; Sketch 3 has no clear cup. Hypothetical normalized source profiles.",
+  "results": [
+    {
+      "source_profile_fwhm_deg": 120,
+      "source_ppf": 48.9888,
+      "target_diameter_cm": 40,
+      "emitter_to_target_cm": 35,
+      "mean_ppfd": 126.60987212672383,
+      "captured_fraction": 0.32464312350382823,
+      "photon_budget_sum": 1
+    },
+    {
+      "source_profile_fwhm_deg": 60,
+      "source_ppf": 48.9888,
+      "target_diameter_cm": 40,
+      "emitter_to_target_cm": 35,
+      "mean_ppfd": 236.3182773938645,
+      "captured_fraction": 0.6059488286774363,
+      "photon_budget_sum": 1
+    }
+  ]
+}
