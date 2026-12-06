@@ -1,42 +1,42 @@
 {
-  "analytical_full_transverse_bound_deg": 26.392926384436954,
-  "example_tolerance_bound_deg": 29.225087384326603,
+  "analytical_full_transverse_bound_deg": 48.94743763808931,
+  "example_tolerance_bound_deg": 49.90302448839361,
   "comparisons": [
     {
       "model": "podFloor",
       "optic": "original",
-      "target_difference_pp": -0.09327792066153306,
-      "ppfd_relative_difference": 0.003624545976877636
+      "target_difference_pp": -0.07987815113089103,
+      "ppfd_relative_difference": 0.0020570290730540296
     },
     {
       "model": "podFloor",
       "optic": "cutoff",
-      "target_difference_pp": -0.03810826570677661,
-      "ppfd_relative_difference": 0.003455706015970907
+      "target_difference_pp": -0.05880978645882995,
+      "ppfd_relative_difference": 0.0021627569922490716
     },
     {
       "model": "podFloor",
       "optic": "lens",
-      "target_difference_pp": -0.09406748335482051,
-      "ppfd_relative_difference": 0.0018223836079905155
+      "target_difference_pp": -0.07546187100143653,
+      "ppfd_relative_difference": 0.0009218488357006943
     },
     {
       "model": "podPendant",
       "optic": "original",
-      "target_difference_pp": -0.10674346743261842,
-      "ppfd_relative_difference": 0.004148929581061792
+      "target_difference_pp": -0.028821815667062767,
+      "ppfd_relative_difference": 0.0007422588775217306
     },
     {
       "model": "podPendant",
       "optic": "cutoff",
-      "target_difference_pp": -0.03810826570677661,
-      "ppfd_relative_difference": 0.003455706015970907
+      "target_difference_pp": -0.05880978645882995,
+      "ppfd_relative_difference": 0.0021627569922490716
     },
     {
       "model": "podPendant",
       "optic": "lens",
-      "target_difference_pp": -0.09406748335482051,
-      "ppfd_relative_difference": 0.0018223836079905155
+      "target_difference_pp": -0.07546187100143653,
+      "ppfd_relative_difference": 0.0009218488357006943
     }
   ]
 }

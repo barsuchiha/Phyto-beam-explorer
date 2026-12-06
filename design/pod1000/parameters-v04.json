@@ -1,0 +1,12 @@
+{
+  "iteration": "v04",
+  "beam_limit_full_deg": 50,
+  "body_slot_width_mm": 42,
+  "body_slot_length_mm": 940,
+  "cassette_aperture_mm": 10.4,
+  "cassette_depth_mm": 14.5,
+  "cassette_wall_mm": 1.5,
+  "emitter_width_mm": 2.8,
+  "led_length_mm": 900,
+  "note": "Black surfaces ideal absorption in interactive model; real surface reflection sensitivity is reported separately."
+}

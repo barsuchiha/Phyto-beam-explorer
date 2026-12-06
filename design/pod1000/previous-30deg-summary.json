@@ -1,0 +1,120 @@
+{
+  "slot_mm": 24,
+  "cassette_aperture_mm": 4,
+  "results": [
+    {
+      "model": "podFloor",
+      "podOptic": "original",
+      "rays": 262144,
+      "source_ppf": 54.431999999999995,
+      "mean_target_ppfd": 35.02027433117522,
+      "max_transverse_half_angle_deg": 62.387598467758814,
+      "fraction_outside_30": 0.080998226929197,
+      "budget": {
+        "target": 0.25735063441486794,
+        "spill": 0.08079469354944524,
+        "absorption": 0.6618546720356868,
+        "other_escape": 0,
+        "residual": 0,
+        "total": 1,
+        "outside30": 0.080998226929197
+      },
+      "budget_sum": 1
+    },
+    {
+      "model": "podFloor",
+      "podOptic": "cutoff",
+      "rays": 262144,
+      "source_ppf": 54.431999999999995,
+      "mean_target_ppfd": 15.006406139328675,
+      "max_transverse_half_angle_deg": 13.115738401901407,
+      "fraction_outside_30": 0,
+      "budget": {
+        "target": 0.11027635316966988,
+        "spill": 0.024224876489923886,
+        "absorption": 0.8654987703404062,
+        "other_escape": 0,
+        "residual": 0,
+        "total": 1,
+        "outside30": 0
+      },
+      "budget_sum": 1
+    },
+    {
+      "model": "podFloor",
+      "podOptic": "lens",
+      "rays": 262144,
+      "source_ppf": 54.431999999999995,
+      "mean_target_ppfd": 70.24154013895621,
+      "max_transverse_half_angle_deg": 13.115738401901407,
+      "fraction_outside_30": 0,
+      "budget": {
+        "target": 0.5161782785049693,
+        "spill": 0.004545203271549532,
+        "absorption": 0.47927651822349626,
+        "other_escape": 0,
+        "residual": 0,
+        "total": 1,
+        "outside30": 0
+      },
+      "budget_sum": 1.000000000000015
+    },
+    {
+      "model": "podPendant",
+      "podOptic": "original",
+      "rays": 262144,
+      "source_ppf": 54.431999999999995,
+      "mean_target_ppfd": 35.01059915438024,
+      "max_transverse_half_angle_deg": 62.387598467758814,
+      "fraction_outside_30": 0.08103138691237632,
+      "budget": {
+        "target": 0.25727953523207114,
+        "spill": 0.08087829756084186,
+        "absorption": 0.661842167207087,
+        "other_escape": 0,
+        "residual": 0,
+        "total": 1,
+        "outside30": 0.08103138691237632
+      },
+      "budget_sum": 1
+    },
+    {
+      "model": "podPendant",
+      "podOptic": "cutoff",
+      "rays": 262144,
+      "source_ppf": 54.431999999999995,
+      "mean_target_ppfd": 15.006406139328675,
+      "max_transverse_half_angle_deg": 13.115738401901407,
+      "fraction_outside_30": 0,
+      "budget": {
+        "target": 0.11027635316966988,
+        "spill": 0.024224876489923886,
+        "absorption": 0.8654987703404062,
+        "other_escape": 0,
+        "residual": 0,
+        "total": 1,
+        "outside30": 0
+      },
+      "budget_sum": 1
+    },
+    {
+      "model": "podPendant",
+      "podOptic": "lens",
+      "rays": 262144,
+      "source_ppf": 54.431999999999995,
+      "mean_target_ppfd": 70.24154013895621,
+      "max_transverse_half_angle_deg": 13.115738401901407,
+      "fraction_outside_30": 0,
+      "budget": {
+        "target": 0.5161782785049693,
+        "spill": 0.004545203271549532,
+        "absorption": 0.47927651822349626,
+        "other_escape": 0,
+        "residual": 0,
+        "total": 1,
+        "outside30": 0
+      },
+      "budget_sum": 1.000000000000015
+    }
+  ]
+}

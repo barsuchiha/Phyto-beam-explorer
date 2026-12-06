@@ -14,7 +14,7 @@ for(const model of ['podFloor','podPendant']){
   const state=normalizeFitting({model,source:'podLED24',podOptic,plantOffset:0,lampDistance:null});
   const scene=buildLuminaireScene(state,pose),s=scene.sources[0],output=lightOutput(state,1);
   const geometry={triangles:[],fixture:scene.fixture,leafBVH:null,room:null};
-  const map=Array(NX*NY).fill(0),b={target:0,spill:0,absorption:0,other_escape:0,residual:0,total:0,outside30:0};
+  const map=Array(NX*NY).fill(0),b={target:0,spill:0,absorption:0,other_escape:0,residual:0,total:0,outside50:0};
   let maxAngle=0;
   for(let i=1;i<=rays;i++){
    const mu=radical(i,2),phi=2*Math.PI*radical(i,3),q=Math.sqrt(1-mu*mu);
@@ -26,7 +26,7 @@ for(const model of ['podFloor','podPendant']){
    if(r.kind==='residual'){b.residual+=w*r.weight;continue;}
    const dir=unit(sub(r.path.at(-1),r.path.at(-2))),last=r.path.at(-2),forward=dot(dir,s.n);
    const angle=Math.abs(Math.atan2(dot(dir,s.u),forward))*180/Math.PI;
-   if(w*r.weight>1e-14){maxAngle=Math.max(maxAngle,angle);if(angle>15+1e-6)b.outside30+=w*r.weight;}
+   if(w*r.weight>1e-14){maxAngle=Math.max(maxAngle,angle);if(angle>25+1e-6)b.outside50+=w*r.weight;}
    const t=(.35-dot(sub(last,s.p),s.n))/forward;
    if(t<=0||forward<=0){b.other_escape+=w*r.weight;continue;}
    const p=sub(add(last,mul(dir,t)),s.p),x=dot(p,s.u),y=dot(p,s.v);
@@ -36,11 +36,11 @@ for(const model of ['podFloor','podPendant']){
   }
   const total=b.total;for(const k of Object.keys(b))b[k]/=total;
   const flux=output.fluxes[1],row={model,podOptic,rays,source_ppf:flux,mean_target_ppfd:b.target*flux/.4,
-   max_transverse_half_angle_deg:maxAngle,fraction_outside_30:b.outside30,budget:b,
+   max_transverse_half_angle_deg:maxAngle,fraction_outside_50:b.outside50,budget:b,
    budget_sum:b.target+b.spill+b.absorption+b.other_escape+b.residual};
   if(rays===262144){row.map={nx:NX,ny:NY,dx:DX,dy:DY,xmin:-.5,ymin:-1,ppfd:map.map(w=>w/total*flux/(DX*DY))};}
   results.push(row);console.log({...row,map:undefined});
  }
 }
 writeFileSync(new URL('optics-results.json',out),JSON.stringify({assumptions:'ASSUMPTIONS.md',target:{width_m:.4,length_m:1,distance_m:.35},results},null,2)+'\n');
-writeFileSync(new URL('optics-results.csv',out),'model,optic,rays,source_ppf,target_mean_ppfd,target_fraction,spill_fraction,absorption_fraction,other_escape_fraction,max_half_angle_deg,outside30_fraction,budget_sum\n'+results.map(r=>[r.model,r.podOptic,r.rays,r.source_ppf,r.mean_target_ppfd,r.budget.target,r.budget.spill,r.budget.absorption,r.budget.other_escape,r.max_transverse_half_angle_deg,r.fraction_outside_30,r.budget_sum].join(',')).join('\n')+'\n');
+writeFileSync(new URL('optics-results.csv',out),'model,optic,rays,source_ppf,target_mean_ppfd,target_fraction,spill_fraction,absorption_fraction,other_escape_fraction,max_half_angle_deg,outside50_fraction,budget_sum\n'+results.map(r=>[r.model,r.podOptic,r.rays,r.source_ppf,r.mean_target_ppfd,r.budget.target,r.budget.spill,r.budget.absorption,r.budget.other_escape,r.max_transverse_half_angle_deg,r.fraction_outside_50,r.budget_sum].join(',')).join('\n')+'\n');

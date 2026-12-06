@@ -5,45 +5,45 @@
       "reflectance": 0.03,
       "podOptic": "cutoff",
       "rays": 65536,
-      "escaped_fraction": 0.1357038716614438,
-      "outside30_fraction_of_LED": 0.0004172661782739909,
-      "outside30_fraction_of_escape": 0.003074828839924282,
-      "absorbed_fraction": 0.8642961283247163,
-      "residual_fraction": 1.3847767872916818e-11,
-      "budget_sum": 1.000000000000008
+      "escaped_fraction": 0.3358578845172063,
+      "outside50_fraction_of_LED": 0.001964672312856088,
+      "outside50_fraction_of_escape": 0.0058497132371338936,
+      "absorbed_fraction": 0.664142115477762,
+      "residual_fraction": 5.0422953777801175e-12,
+      "budget_sum": 1.0000000000000107
     },
     {
       "reflectance": 0.03,
       "podOptic": "lens",
       "rays": 65536,
-      "escaped_fraction": 0.5218596390004998,
-      "outside30_fraction_of_LED": 0.00036327031220012286,
-      "outside30_fraction_of_escape": 0.0006961073151698074,
-      "absorbed_fraction": 0.4781403609944768,
-      "residual_fraction": 5.022521088005398e-12,
-      "budget_sum": 0.9999999999999992
+      "escaped_fraction": 0.8262503154192683,
+      "outside50_fraction_of_LED": 0.0001103327345145491,
+      "outside50_fraction_of_escape": 0.00013353427218791732,
+      "absorbed_fraction": 0.17374968458055948,
+      "residual_fraction": 1.6768823730840223e-13,
+      "budget_sum": 0.9999999999999956
     },
     {
       "reflectance": 0.08,
       "podOptic": "cutoff",
       "rays": 65536,
-      "escaped_fraction": 0.1374043102987424,
-      "outside30_fraction_of_LED": 0.0011795355373499022,
-      "outside30_fraction_of_escape": 0.008584414381072715,
-      "absorbed_fraction": 0.8625956896955235,
-      "residual_fraction": 5.745331932970384e-12,
-      "budget_sum": 1.0000000000000113
+      "escaped_fraction": 0.3412407880820807,
+      "outside50_fraction_of_LED": 0.005433650331305757,
+      "outside50_fraction_of_escape": 0.015923214694952493,
+      "absorbed_fraction": 0.6587592119163094,
+      "residual_fraction": 1.6181145075911948e-12,
+      "budget_sum": 1.0000000000000082
     },
     {
       "reflectance": 0.08,
       "podOptic": "lens",
       "rays": 65536,
-      "escaped_fraction": 0.5228838705823853,
-      "outside30_fraction_of_LED": 0.0010189347261297284,
-      "outside30_fraction_of_escape": 0.001948682649160404,
-      "absorbed_fraction": 0.4771161294155247,
-      "residual_fraction": 2.0907786787277506e-12,
-      "budget_sum": 1.0000000000000007
+      "escaped_fraction": 0.8265182854211868,
+      "outside50_fraction_of_LED": 0.00030365431535031584,
+      "outside50_fraction_of_escape": 0.0003673897126130442,
+      "absorbed_fraction": 0.17348171457874634,
+      "residual_fraction": 5.604170898418277e-14,
+      "budget_sum": 0.9999999999999892
     }
   ]
 }

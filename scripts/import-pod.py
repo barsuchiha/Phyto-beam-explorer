@@ -6,12 +6,14 @@ import json,hashlib
 from build123d import *
 ROOT=Path(__file__).resolve().parents[1]
 SOURCE=ROOT/'design/pod1000'
+C=json.loads((SOURCE/'parameters-v04.json').read_text())
+half=C['cassette_aperture_mm']/2;depth=C['cassette_depth_mm'];wall=C['cassette_wall_mm'];slot=C['body_slot_width_mm']
 def one(s):
  ss=s.solids();assert len(ss)==1;return ss[0]
 def b(x,y,z,at,name):
  s=Solid.make_box(x,y,z,Plane(origin=at));s.label=name;s.color=Color(.05,.055,.05,1);return s
-cassette=[b(1.5,14.6,900,(-3.5,-.1,50),'Cutoff_left'),b(1.5,14.6,900,(2,-.1,50),'Cutoff_right'),
- b(7,14.6,1,(-3.5,-.1,49),'Cutoff_end_low'),b(7,14.6,1,(-3.5,-.1,950),'Cutoff_end_high')]
+cassette=[b(wall,depth+.1,900,(-half-wall,-.1,50),'Cutoff_left'),b(wall,depth+.1,900,(half,-.1,50),'Cutoff_right'),
+ b(2*(half+wall),depth+.1,1,(-half-wall,-.1,49),'Cutoff_end_low'),b(2*(half+wall),depth+.1,1,(-half-wall,-.1,950),'Cutoff_end_high')]
 def mesh(body):
  points,triangles=body.tessellate(.35,.25);c=[round(v,3) for v in body.color]
  return dict(name=body.label,color=c,v=[round(v*10) for p in points for v in p],t=[i for t in triangles for i in t],opacity=c[3],cutoff='Cutoff_' in body.label)
@@ -19,6 +21,10 @@ manifest={};report={}
 for model,file,kind in [('podFloor','Pod_1000_vertical_stand','vertical'),('podPendant','Pod_1000_horizontal_suspension','horizontal')]:
  original=list(import_step(SOURCE/(file+'_v02.step')).children)
  parts=[p for p in original if not ('04_Linear' in p.label or '05_Black_internal' in p.label)]
+ # Widen the body opening as well, so it does not choke the 50-degree cassette.
+ shell=parts[0];color=shell.color;label=shell.label
+ cutter=Solid.make_box(slot,80,940,Plane(origin=(-slot/2,0,180))) if kind=='vertical' else Solid.make_box(slot,940,80,Plane(origin=(-slot/2,-470,1520)))
+ parts[0]=one(shell.cut(cutter));parts[0].color=color;parts[0].label=label
  for c in cassette:
   q=c.translate((0,0,150)) if kind=='vertical' else c.rotate(Axis.X,-90).translate((0,-500,1600))
   q.label=c.label;q.color=c.color;parts.append(q)
@@ -30,8 +36,8 @@ for model,file,kind in [('podFloor','Pod_1000_vertical_stand','vertical'),('podP
   parts=moved
   source=dict(center=[0,600,650],n=[0,-1,0],u=[1,0,0],v=[0,0,-1],tilt=90)
  else:source=dict(center=[0,0,1600],n=[0,0,-1],u=[1,0,0],v=[0,1,0],tilt=0)
- archive='design/pod1000/'+file+'_optical_v03.step'
- export_step(Compound(label=model+' - removable 30deg cutoff study',children=parts),ROOT/archive)
+ archive='design/pod1000/'+file+'_optical_v04.step'
+ export_step(Compound(label=model+' - removable 50deg cutoff study',children=parts),ROOT/archive)
  assert all(s.is_valid for s in import_step(ROOT/archive).solids())
  raw=json.dumps([dict(label='Стручок · '+('на стойке' if kind=='vertical' else 'на подвесе'),meshes=[mesh(p) for p in parts],sources=[source])],separators=(',',':'),ensure_ascii=False).encode()
  name=model+'-'+hashlib.sha256(raw).hexdigest()[:12]+'.json';(ROOT/'data/cad'/name).write_bytes(raw)
