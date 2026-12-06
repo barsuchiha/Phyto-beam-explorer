@@ -224,16 +224,18 @@ export function tracePath(
       o = add(p, mul(d, EPS * 4));
       continue;
     }
-    if (material === "absorb")
+    const hitMaterial = hit.material ?? material,
+      hitRho = hit.reflectance ?? rho;
+    if (hitMaterial === "absorb")
       return { kind: "screen", weight, absorbed, path, bounces: reflections };
-    absorbed += weight * (1 - rho);
-    weight *= rho;
+    absorbed += weight * (1 - hitRho);
+    weight *= hitRho;
     if (weight < 1e-10 || bounce === maxBounces)
       return { kind: "residual", weight, absorbed, path, bounces: bounce + 1 };
     d = scatter(
       d,
       hit.n,
-      material,
+      hitMaterial,
       noise(seed + bounce * 1777),
       noise(seed + 900001 + bounce * 3331),
     );

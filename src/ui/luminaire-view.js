@@ -1,3 +1,4 @@
+import { bellflowerTemplate } from "../models/bellflower-optics.js";
 import * as T from "../vendor/three.module.min.js";
 import { miniFermerBody } from "./bulb-mesh.js";
 import { OrbitControls } from "../vendor/OrbitControls.js";
@@ -164,6 +165,8 @@ export function createLuminaireView(host, onLeaf = () => {}) {
   const key = new T.DirectionalLight(0xffffff, 3);
   key.position.set(2, -3, 4);
   scene.add(key);
+  const mirrorEnvironment = new T.WebGLCubeRenderTarget(128, { generateMipmaps: true, minFilter: T.LinearMipmapLinearFilter });
+  const mirrorCamera = new T.CubeCamera(0.005, 30, mirrorEnvironment);
   const modelGroup = new T.Group(),
     plantGroup = new T.Group(),
     sourceGroup = new T.Group(),
@@ -304,13 +307,21 @@ export function createLuminaireView(host, onLeaf = () => {}) {
       );
       g.setIndex(m.t);
       g.computeVertexNormals();
-      const mesh = new T.Mesh(
-        g,
-        material(
+      const finish = geometry.model.innerFinish === "mirror"
+        ? bellflowerTemplate(pose).groups.get(m) : null;
+      if (finish?.inner.length) {
+        g.setIndex([...finish.outer, ...finish.inner]);
+        g.addGroup(0, finish.outer.length, 0);
+        g.addGroup(finish.outer.length, finish.inner.length, 1);
+      }
+      const exterior = material(
           new T.Color(...m.color.slice(0, 3)),
           m.color[3] < 1 ? { transparent: true, opacity: m.opacity ?? 0.4 } : {},
-        ),
-      );
+        );
+      const mesh = new T.Mesh(g, finish?.inner.length ? [exterior, material(0xffffff, {
+        metalness: 1, roughness: 0.025, side: T.FrontSide,
+        envMap: mirrorEnvironment.texture, envMapIntensity: 1,
+      })] : exterior);
       mesh.position.z = geometry.zShift;
       modelGroup.add(mesh);
     }
@@ -504,6 +515,12 @@ export function createLuminaireView(host, onLeaf = () => {}) {
         0xf3efcd,
       ),
     );
+    if (geometry.model.innerFinish === "mirror") {
+      modelGroup.visible = false;
+      mirrorCamera.position.copy(vector(geometry.sources[0].p));
+      mirrorCamera.update(renderer, scene);
+      modelGroup.visible = true;
+    }
     host.dataset.plant = state.plant;
     host.dataset.plantTurn = String(state.plantTurn ?? 0);
     host.dataset.model = state.model;

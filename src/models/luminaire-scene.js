@@ -1,3 +1,4 @@
+import { bellflowerFixture } from "./bellflower-optics.js";
 import { luminaires, mounts, fittingSources } from "../data/luminaires.js";
 import {
   crownGeometry,
@@ -329,7 +330,8 @@ export function buildLuminaireScene(state, pose) {
     zShift,
     collision,
     olive,
-    fixture: olive?.fixture,
+    fixture: model.innerFinish === "mirror"
+      ? bellflowerFixture(pose, zShift, lampShift) : olive?.fixture,
     room,
     window,
     lampPlacement,

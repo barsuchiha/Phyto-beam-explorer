@@ -52,7 +52,7 @@ export const luminaireGroups = [
 // These are concept envelopes, not manufacturing or thermal approvals.
 export const luminaires = {
   ...Object.fromEntries(Object.entries(bellflowers).map(([id, model]) => [
-    id, { ...model, family: "Авторская", optic: "none", install: 150, poseCount: 1, plantX: 0 },
+    id, { ...model, note: model.note + " Внутренняя поверхность плафона зеркальная; отражение 90% — расчётное допущение. Пропускание вставок и рассеивателя пока не откалибровано.", innerFinish: "mirror", family: "Авторская", optic: "none", install: 150, poseCount: 1, plantX: 0 },
   ])),
   olive: {
     name: "Башенка с поворотными секциями",
