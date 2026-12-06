@@ -53,3 +53,9 @@
 [STEP для Shapr3D](Bellflower_03_E27_70mm.step) · [проверки габаритов и пересечений](bell03-taper-checks.json) · [трассировка света](bell03-concentration-checks.json). Общие параметры ламп, потери собственного окна и оптика 60° описаны выше; эти допущения одинаковы для двух плафонов.
 
 Воспроизведение: `scripts/build-compact-bellflower-03.py`, затем `scripts/import-custom-e27.py design/bellflower/Bellflower_03_E27_70mm.step --model bell03v6 --parts 16 --archive design/bellflower/Bellflower_03_E27_70mm.step` и `node scripts/check-bellflower-concentration.mjs bell03v6 bell03-concentration-checks.json`. Исходные STEP для эскизов № 2 и № 3 сохранены.
+
+### Сравнение пучков у № 3
+
+В примерочной № 3 доступен переключатель проектной оптики лампочки: [30°](https://barsuchiha.github.io/Phyto-beam-explorer/models.html?model=bell03v6&source=customE27_16&beamAngle=30), [40°](https://barsuchiha.github.io/Phyto-beam-explorer/models.html?model=bell03v6&source=customE27_16&beamAngle=40), [60°](https://barsuchiha.github.io/Phyto-beam-explorer/models.html?model=bell03v6&source=customE27_16&beamAngle=60). Угол — полный FWHM, а не жёсткая граница пятна. Раскрытие самого плафона остаётся 25°.
+
+При переключении сохраняются мощность и все три сценария PPF выбранной E27, габарит и положение источника, растение и время досветки. Меняется нормированное угловое распределение; отражения зеркального плафона рассчитываются заново. Это сравнение гипотез линз без дополнительных потерь; реальная оптика требует подбора и измерений. Для № 1 сохраняется прежний пучок 60°.

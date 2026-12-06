@@ -57,6 +57,7 @@ export const modelDefaults = {
   dim: 70,
   enabled: true,
   sourceCurrent: 350,
+  beamAngle: 60,
   tariff: 8.9,
   driverEfficiency: 90,
   cooling: "shared-05",
@@ -126,6 +127,8 @@ export function normalizeFitting(input = {}) {
   const currents = modules[s.source]?.rows.map((row) => row[0]);
   s.sourceCurrent = currents?.includes(Number(s.sourceCurrent))
     ? Number(s.sourceCurrent) : 350;
+  s.beamAngle = s.model === "bell03v6" && [30, 40, 60].includes(Number(s.beamAngle))
+    ? Number(s.beamAngle) : 60;
   s.tariff = clamp(s.tariff, 0, 100, 8.9);
   s.driverEfficiency = clamp(s.driverEfficiency, 50, 100, 90);
   s.ambient = clamp(s.ambient, 18, 35, 25);

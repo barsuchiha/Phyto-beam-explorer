@@ -41,10 +41,12 @@ export function lightOutput(state, count) {
   }
   if (customE27[state.source]) {
     const source = customE27[state.source];
+    const angle = state.model === "bell03v6" && [30, 40, 60].includes(state.beamAngle)
+      ? state.beamAngle : source.angle;
     return {
       fluxes: source.ppfLevels.map(f => f * count),
-      curves: [source.angle, source.angle, source.angle],
-      note: source.evidence + " Штатное диммирование не задано: для сравнения все три лампы работают на своей полной мощности.",
+      curves: [angle, angle, angle],
+      note: source.evidence.replace("пучок 60°", `пучок ${angle}°`) + " Штатное диммирование не задано: для сравнения все три лампы работают на своей полной мощности.",
     };
   }
   if (cobSources[state.source]) {

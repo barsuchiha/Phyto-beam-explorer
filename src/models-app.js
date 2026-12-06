@@ -54,6 +54,9 @@ if (requestedModel && Object.hasOwn(luminaires, requestedModel))
 const requestedSource = new URL(location.href).searchParams.get("source");
 if (requestedSource && sourceFit(state.mount, requestedSource).ok)
   state = changeFitting(state, "source", requestedSource);
+const requestedBeam = new URL(location.href).searchParams.get("beamAngle");
+if (requestedBeam !== null)
+  state = changeFitting(state, "beamAngle", requestedBeam);
 const controls = Object.fromEntries(
   Object.keys(state)
     .map((k) => [k, q(k)])
@@ -135,6 +138,7 @@ function selectModel(model) {
   const url = new URL(location.href);
   url.searchParams.set("model", state.model);
   url.searchParams.delete("source");
+  url.searchParams.delete("beamAngle");
   history.replaceState(null, "", url);
   save();
   render();
@@ -212,6 +216,8 @@ function renderControls(poses, geometry) {
     compatibleSources(state.mount).map((id) => [id, fittingSources[id].name]),
     state.source,
   );
+  hide("beam-field", state.model !== "bell03v6");
+  q("beamAngle").disabled = state.model !== "bell03v6";
   const sourceRows = sourceModules[state.source]?.rows;
   hide("source-current-field", !sourceRows);
   if (sourceRows)
@@ -333,7 +339,8 @@ function renderControls(poses, geometry) {
   q("model-note").textContent = `${m.reference}. ${m.note}`;
   q("mount-note").textContent = mounts[state.mount].note;
   q("source-note").replaceChildren(
-    document.createTextNode(source.evidence + " "),
+    document.createTextNode((state.model === "bell03v6"
+      ? lightOutput(state, 1).note : source.evidence) + " "),
   );
   const link = document.createElement("a");
   link.href = source.url;
@@ -368,7 +375,8 @@ function renderControls(poses, geometry) {
       sourceLink.target = "_blank";
       sourceLink.rel = "noopener";
       sourceLink.textContent = s.name;
-      sourceLink.title = s.evidence;
+      sourceLink.title = state.model === "bell03v6" && s.prototype
+        ? s.evidence.replace("пучок 60°", `пучок ${state.beamAngle}°`) : s.evidence;
       tr.firstChild.replaceChildren(sourceLink);
       tr.lastChild.className = fit.ok ? "fit-ok" : "fit-no";
       return tr;
@@ -662,10 +670,13 @@ for (const [name, control] of Object.entries(controls))
     if (name === "plantTurn" && latestGeometry)
       state = { ...state, windowWallY: latestGeometry.window.y };
     state = changeFitting(state, name, value);
-    if (name === "source") {
+    if (["source", "beamAngle"].includes(name)) {
       const url = new URL(location.href);
       url.searchParams.set("model", state.model);
       url.searchParams.set("source", state.source);
+      if (state.model === "bell03v6")
+        url.searchParams.set("beamAngle", state.beamAngle);
+      else url.searchParams.delete("beamAngle");
       history.replaceState(null, "", url);
     }
     if (["tariff", "driverEfficiency", "cooling", "ambient"].includes(name)) {
