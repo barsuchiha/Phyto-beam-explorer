@@ -1,23 +1,31 @@
 {
+  "opening_full_deg": 25.0,
+  "wall_to_axis_deg": 12.5,
   "source_z_mm": 70.0,
-  "rim_z_mm": -1e-07,
-  "shell_height_mm": 386.813316696237,
-  "shell_width_mm": 370.59314235856334,
-  "socket_top_mm": 228.3,
+  "rim_z_mm": 0.0,
+  "shell_width_mm": 201.2484473256938,
+  "shell_height_mm": 207.37000009999997,
+  "adapter_scale": 0.7,
+  "adapter_min_z_mm": 160.7499999,
+  "adapter_max_z_mm": 309.346,
+  "socket_bottom_z_mm": 188.3,
+  "socket_top_z_mm": 228.3,
+  "fixture_height_with_cord_mm": 402.85700000158545,
+  "fixture_height_without_cord_mm": 315.3960001,
   "variants": [
     {
       "diameter_mm": 65,
-      "recess_mm": 70.0000001,
+      "recess_mm": 70,
       "clashes": []
     },
     {
       "diameter_mm": 80,
-      "recess_mm": 70.0000001,
+      "recess_mm": 70,
       "clashes": []
     },
     {
       "diameter_mm": 100,
-      "recess_mm": 70.0000001,
+      "recess_mm": 70,
       "clashes": []
     }
   ]

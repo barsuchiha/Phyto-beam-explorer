@@ -1,0 +1,23 @@
+{
+  "assumptions": "Horizontal disk, no window or other leaves. Clear shade transmission/refraction omitted. Hypothetical normalized source profiles.",
+  "results": [
+    {
+      "source_profile_fwhm_deg": 120,
+      "source_ppf": 48.9888,
+      "target_diameter_cm": 40,
+      "emitter_to_target_cm": 35,
+      "mean_ppfd": 120.37740559964676,
+      "captured_fraction": 0.3086623206920364,
+      "photon_budget_sum": 1.0000000000000013
+    },
+    {
+      "source_profile_fwhm_deg": 60,
+      "source_ppf": 48.9888,
+      "target_diameter_cm": 40,
+      "emitter_to_target_cm": 35,
+      "mean_ppfd": 222.06065552064175,
+      "captured_fraction": 0.5693905507097693,
+      "photon_budget_sum": 1.000000000000004
+    }
+  ]
+}

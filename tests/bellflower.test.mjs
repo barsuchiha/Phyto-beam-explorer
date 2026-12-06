@@ -10,7 +10,7 @@ import { buildLuminaireScene } from "../src/models/luminaire-scene.js";
 test("the five pendant studies load at CAD scale as separate, single-pose luminaires", () => {
   const expected = [
     ["bell01", 5, 170.2], ["bell02", 2, 118.7], ["bell03", 2, 164.5],
-    ["bell01v6", 16, 630.2], ["bluebellv6", 16, 780.8],
+    ["bell01v6", 16, 402.9], ["bluebellv6", 16, 780.8],
   ];
   const pendants = luminaireGroups.find(group => group.id === "pendant").models;
   for (const [id, parts, height] of expected) {

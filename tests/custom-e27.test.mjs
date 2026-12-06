@@ -58,6 +58,24 @@ test('the shade keeps a tall tapered bell profile independently of the 70mm rece
   near(tubeBottom,pose.sources[0].center[2]+158.3);
 });
 
+test('compact shade follows a 25 degree full cone and houses the socket in its adapter', () => {
+  const checks=JSON.parse(readFileSync(new URL('../design/bellflower/taper-checks.json',import.meta.url)));
+  near(checks.opening_full_deg,25);
+  assert.ok(checks.adapter_min_z_mm < checks.socket_bottom_z_mm);
+  assert.ok(checks.socket_top_z_mm < checks.adapter_max_z_mm);
+  assert.ok(checks.shell_width_mm>190 && checks.shell_width_mm<210);
+  const shell=pose.meshes.find(m=>m.name.includes('Petal_shade'));
+  const points=Array.from({length:shell.v.length/3},(_,i)=>shell.v.slice(i*3,i*3+3).map(v=>v/10));
+  const slope=Math.tan(12.5*Math.PI/180);
+  const cone=points.filter(p=>p[2]>=3&&p[2]<175);
+  const intercepts=cone.map(p=>Math.hypot(p[0],p[1])+p[2]*slope);
+  const inner=Math.min(...intercepts),outer=Math.max(...intercepts);
+  // Tessellation need not put an outer-skin vertex in every height band.
+  // Both conical skins must follow parallel generators of the specified slope.
+  assert.ok(outer-inner>4.6 && outer-inner<5.0);
+  assert.ok(intercepts.every(k=>Math.min(Math.abs(k-inner),Math.abs(k-outer))<.2));
+});
+
 test('custom E27 photons and mains consumption share one hypothesis and never count the driver twice', () => {
   const counts=[48,96,144];
   for (const [i,id] of ids.entries()) {
@@ -66,7 +84,7 @@ test('custom E27 photons and mains consumption share one hypothesis and never co
     near(budget.wallW,counts[i]*2.67*.055/.9);
     assert.deepEqual(out.fluxes,budget.fluxes);
     near(out.fluxes[1],counts[i]*.42*.9*.9);
-    assert.deepEqual(out.curves,[120,120,120]);
+    assert.deepEqual(out.curves,[60,60,60]);
     assert.equal(budget.sinkC,null);
     assert.equal(s.dim,100);
     const off=changeFitting(s,'enabled',false);
