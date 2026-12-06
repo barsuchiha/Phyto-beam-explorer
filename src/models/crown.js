@@ -1,3 +1,4 @@
+import { linneaCurve } from "./linnea-curve.js";
 import { plantShapes } from "../data/plant-shapes.js";
 import { photometry } from "./photometry.js";
 import { wallDistance } from "./screen-geometry.js";
@@ -117,6 +118,7 @@ export function sourceSamples(groups, rig) {
   }));
 }
 export function intensity(curve, mu, phi = 0) {
+  if (curve === "linnea30") return linneaCurve.normalizedIntensity(Math.acos(Math.max(-1,Math.min(1,mu))),phi);
   if (typeof curve === "object")
     return curve.normalizedIntensity(
       Math.acos(Math.max(-1, Math.min(1, mu))),

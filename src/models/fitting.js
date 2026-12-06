@@ -11,11 +11,11 @@ export function sourceFit(mountId, sourceId) {
   if (!mount || !source || mount.type !== source.type)
     return { ok: false, reason: "Другой тип крепления" };
   if (source.mounts && !source.mounts.includes(mountId))
-    return { ok: false, reason: "Кастомная E27 рассчитана для колокольчиков с посадкой E27" };
+    return { ok: false, reason: source.technology?.startsWith("pod-") ? "Эта плата рассчитана на другой вариант стручка" : "Кастомная E27 рассчитана для колокольчиков с посадкой E27" };
   if (mount.sources && !mount.sources.includes(sourceId))
     return {
       ok: false,
-      reason: mountId === "bellE27" ? "Для этой сборки предусмотрены три кастомные E27" : mountId === "podRail" ? "Для стручка предусмотрены три кастомные LED-линейки" : "Для этой кассеты предусмотрены две узкие COMPACT 21",
+      reason: mountId === "bellE27" ? "Для этой сборки предусмотрены три кастомные E27" : ["podRail", "podLinneaRail"].includes(mountId) ? "Для стручка предусмотрены три кастомные LED-линейки" : "Для этой кассеты предусмотрены две узкие COMPACT 21",
     };
   if (mount.type === "bulb")
     return {
@@ -131,8 +131,8 @@ export function normalizeFitting(input = {}) {
     ? Number(s.sourceCurrent) : 350;
   s.beamAngle = m.customE27Controls && [30, 40, 60].includes(Number(s.beamAngle))
     ? Number(s.beamAngle) : 60;
-  s.podBeam = [30,50].includes(Number(s.podBeam)) ? Number(s.podBeam) : 30;
-  s.podOptic = ["original", "lens"].includes(s.podOptic) ? s.podOptic : "cutoff";
+  s.podBeam = m.linnea ? 30 : [30,50].includes(Number(s.podBeam)) ? Number(s.podBeam) : 30;
+  s.podOptic = m.linnea ? (s.podOptic === "linnea" ? "linnea" : "linneaCutoff") : ["original", "lens"].includes(s.podOptic) ? s.podOptic : "cutoff";
   s.tariff = clamp(s.tariff, 0, 100, 8.9);
   s.driverEfficiency = clamp(s.driverEfficiency, 50, 100, 90);
   s.ambient = clamp(s.ambient, 18, 35, 25);
@@ -189,6 +189,10 @@ export function changeFitting(state, key, value) {
     next.pose = 0;
     next.install = luminaires[value].install ?? 130;
     next.mount = luminaires[value].mounts[0];
+    if (luminaires[state.model]?.pod && luminaires[value].pod) {
+      const power = state.source.match(/(12|24|36)$/)?.[1] ?? "24";
+      next.source = (luminaires[value].linnea ? "podLinnea" : "podLED") + power;
+    }
     if (value === "olive") {
       next.receiver = "leaves";
       next.plantOffset = 0;

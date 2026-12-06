@@ -1,3 +1,4 @@
+import { podLinneaModules } from "./pod-linnea.js";
 import { podModules } from "./pod1000.js";
 import { customE27 } from "./custom-e27.js";
 import { minifermerBulbs, bulbScreenNote } from "./minifermer-bulbs.js";
@@ -55,20 +56,22 @@ const bellflowers = {
 // The picker follows installation, while family keeps the CAD provenance.
 // Model IDs remain stable for saved settings, links and geometry.
 export const luminaireGroups = [
-  { id: "floor", name: "Напольные", models: ["olive", "A2", "stello", "podFloor"] },
+  { id: "floor", name: "Напольные", models: ["olive", "A2", "stello", "podFloor", "podLinneaFloor"] },
   { id: "table", name: "Настольные", models: ["A1", "G2"] },
   {
     id: "wall",
     name: "Настенные",
     models: ["V2", "B2", "luna", "archetto", "pinocchio"],
   },
-  { id: "pendant", name: "Подвесные", models: ["V4", "B3flex", "B3", "podPendant", ...Object.keys(bellflowers)] },
+  { id: "pendant", name: "Подвесные", models: ["V4", "B3flex", "B3", "podPendant", "podLinneaPendant", ...Object.keys(bellflowers)] },
   { id: "shelf", name: "Под полкой", models: ["B1"] },
 ];
 
 // Dimensions from the project's P00 / Soltech / flexible-B3 CAD sketches.
 // These are concept envelopes, not manufacturing or thermal approvals.
 export const luminaires = {
+  podLinneaFloor: {name:"Стручок · 3 линзы LINNEA · стойка",reference:"3 × LINNEA-GC2-30 · расчётный прототип",family:"Авторская",optic:"pod",pod:true,linnea:true,install:null,poseCount:1,plantX:0,mounts:["podLinneaRail"],note:"Корпус 1000 мм, три линзы длиной 850,8 мм, щель 50 мм. Решётка 7 × 5 мм глубиной 20 мм ограничивает поперечный угол в модели поглощающих стенок. CAD линз — габаритные конверты. Посадка, точные LED-координаты и охлаждение требуют проверки."},
+  podLinneaPendant: {name:"Стручок · 3 линзы LINNEA · подвес",reference:"3 × LINNEA-GC2-30 · расчётный прототип",family:"Авторская",optic:"pod",pod:true,linnea:true,install:150,installMax:220,poseCount:1,plantX:0,mounts:["podLinneaRail"],note:"Та же сборка с тремя LINNEA-GC2-30 на общих поворотных скобах, щелью вниз. Сравнение без решётки и с отсечкой 30° при одной электрической мощности. Это расчётный прототип, не производственная сборка."},
   podFloor: {name:"Стручок 100 см · на стойке",reference:"Авторский стручок · общие поворотные скобы",family:"Авторская",optic:"pod",pod:true,install:null,poseCount:1,plantX:0,mounts:["podRail"],note:"Корпус 1000 × 136 × 92 мм, щель 940 × 42 мм, LED-линейка 900 мм. Свет направлен на растение сбоку. Те же две скобы, что у подвеса. Две чёрные кассеты: 30° (проход 6 мм, глубина 17 мм) и 50° (10,4 мм и 14,5 мм). Большая щель корпуса 42 мм одинакова. Ограничение поперечного пучка в модели оплачивается поглощением света. Охлаждение и крепления не подтверждены."},
   podPendant: {name:"Стручок 100 см · горизонтальный подвес",reference:"Авторский стручок · общие поворотные скобы",family:"Авторская",optic:"pod",pod:true,install:150,installMax:220,poseCount:1,plantX:0,mounts:["podRail"],note:"Тот же метровый корпус на двух тросах, щелью вниз. LED-линейка 900 мм, 12 / 24 / 36 Вт — проект. Сравните исходную щель и поглощающую кассеты 30° / 50° поперёк щели. Поглощённый свет не доходит до растения и нагревает конструкцию. Это расчётная геометрия, не сертифицированный светильник."},
   ...Object.fromEntries(Object.entries(bellflowers).map(([id, model]) => [
@@ -225,6 +228,7 @@ export const luminaires = {
 };
 
 export const mounts = {
+ podLinneaRail:{name:"3 платы × 24 LED · под LINNEA",type:"panel",opening:[24,280],margin:0,body:[24,280,2],sources:Object.keys(podLinneaModules),note:"Три отдельные платы 280 × 24 мм, по 24 LED и одной линзе. Ток и PPF пересчитаны для равного потребления комплектов. Координаты LED должны совпасть с оптическими ячейками; производственная разводка не выполнена."},
  podRail:{name:"LED-линейка 900 мм · проект",type:"panel",opening:[12,902],margin:0,body:[12,902,4],sources:Object.keys(podModules),note:"Линейная плата 10 × 900 мм. Переключение плотности LED сохраняет положение и ширину светящегося ряда. Электрика, оптическая кассета, крепёж и теплоотвод требуют разработки."},
   bellE27: {
     name: "E27 · три кастомные лампы · проект",
@@ -294,6 +298,7 @@ export const mounts = {
 
 export const fittingSources = {
   ...podModules,
+  ...podLinneaModules,
   ...customE27,
   square50: {
     name: "Samsung Square 50 · 4000 K",

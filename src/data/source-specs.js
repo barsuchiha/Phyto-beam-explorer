@@ -1,3 +1,4 @@
+import { podLinneaModules } from "./pod-linnea.js";
 import { podModules } from "./pod1000.js";
 import { customE27 } from "./custom-e27.js";
 // Electrical inputs from plant-lamp-simple.html, imported 2026-11-16.
@@ -44,6 +45,7 @@ const samsung = {
   powerNote: "Мощность платы = выбранный ток × типичное напряжение из таблицы LED-Tech. Потери внешнего питания учитываются отдельно.",
 };
 export const sourceSpecs = {
+ ...Object.fromEntries(Object.entries(podLinneaModules).map(([id,s])=>[id,{...fixture(s.watts,"Одна из трёх плат; ток интерполирован по графикам Cree для равного потребления. Общий КПД 90% — допущение."),prototype:true}])),
  ...Object.fromEntries(Object.entries(podModules).map(([id,s])=>[id,{...fixture(s.watts,`${s.ledCount} × 2,67 В × 55 мА / 90% КПД питания. Потребление из сети; драйвер ещё не подобран.`),prototype:true}])) ,
   ...Object.fromEntries(Object.entries(customE27).map(([id, s]) => [id, {
     ...fixture(s.watts, `${s.ledCount} × 2,67 В × 55 мА / 90% КПД драйвера. Расчётное потребление из сети; встроенное питание уже включено, не замер.`),

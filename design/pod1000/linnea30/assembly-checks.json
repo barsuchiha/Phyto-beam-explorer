@@ -1,0 +1,12 @@
+{
+  "podLinneaFloor": {
+    "parts": 38,
+    "louvre_clashes": [],
+    "valid_step": true
+  },
+  "podLinneaPendant": {
+    "parts": 34,
+    "louvre_clashes": [],
+    "valid_step": true
+  }
+}

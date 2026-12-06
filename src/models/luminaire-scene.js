@@ -88,7 +88,7 @@ export function buildLuminaireScene(state, pose) {
         ? 0
         : model.family === "Soltech"
           ? pose.anchor[2] / 1000
-          : Math.max(...rawSources.map((s) => s.center[2] / 1000));
+          : Math.max(...rawSources.map((s) => s.center[2] / 1000)) + (model.linnea ? .015201 : 0);
     zShift = state.install / 100 - reference;
   }
   const olive = state.model === "olive" ? oliveAssembly(state, pose) : null;
@@ -332,7 +332,7 @@ export function buildLuminaireScene(state, pose) {
     zShift,
     collision,
     olive,
-    fixture: model.pod ? podFixture(pose,zShift,lampShift,state.podOptic !== "original",state.podOptic === "lens" ? .85 : 1,state.podBeam ?? 30) : model.innerFinish === "mirror"
+    fixture: model.pod ? podFixture(pose,zShift,lampShift,!["original","linnea"].includes(state.podOptic),model.linnea ? .94 : state.podOptic === "lens" ? .85 : 1,state.podBeam ?? 30) : model.innerFinish === "mirror"
       ? bellflowerFixture(pose, zShift, lampShift, model.customE27Controls
         ? { material: state.material, reflectance: state.reflectance / 100 } : {}) : olive?.fixture,
     room,

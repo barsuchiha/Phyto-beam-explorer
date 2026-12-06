@@ -1,0 +1,20 @@
+{
+  "lens_count": 3,
+  "lens_length_mm": 283.6,
+  "lens_width_mm": 43,
+  "lens_height_mm": 15.2,
+  "body_slot_mm": 50,
+  "board_length_mm": 280,
+  "board_width_mm": 24,
+  "leds_per_board": 24,
+  "louvre_cells": 7,
+  "louvre_clear_mm": 5,
+  "louvre_wall_mm": 1,
+  "louvre_depth_mm": 20,
+  "louvre_entrance_mm": 15.25,
+  "source_plane_mm": 15.201,
+  "source_length_mm": 283.6,
+  "source_width_mm": 43,
+  "full_transverse_bound_deg": 28.072486935852957,
+  "mechanical_status": "Prototype envelopes: LED coordinates and clip seats must be checked against manufacturer mechanical CAD; not fabrication-ready."
+}

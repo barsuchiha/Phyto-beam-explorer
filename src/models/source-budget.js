@@ -1,3 +1,4 @@
+import { podLinneaModules } from "../data/pod-linnea.js";
 import { podModules } from "../data/pod1000.js";
 import { customE27 } from "../data/custom-e27.js";
 import { cobSources, sourceSpecs, coolingScenarios } from "../data/source-specs.js";
@@ -16,7 +17,8 @@ export function sourcePoint(id, current = 350) {
     if (!point) throw new RangeError(`No source data at ${current} mA`);
     watts = current * point.voltage / 1000;
     fluxes = [point.ppf, point.ppf, point.ppf];
-  } else if (podModules[id]) fluxes = podModules[id].ppfLevels;
+  } else if (podLinneaModules[id]) fluxes = podLinneaModules[id].ppfLevels;
+  else if (podModules[id]) fluxes = podModules[id].ppfLevels;
   else if (customE27[id]) fluxes = customE27[id].ppfLevels;
   else if (cobSources[id]) fluxes = cobSources[id].ppfLevels;
   else if (id === "mf36") fluxes = mini36Model.output(id, 1, 100).fluxes;

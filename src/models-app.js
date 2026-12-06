@@ -1,3 +1,4 @@
+import { renderPodComparison } from "./ui/pod-comparison.js";
 import { bulbScreenNote, minifermerBulbs } from "./data/minifermer-bulbs.js";
 import {
   luminaires,
@@ -228,8 +229,12 @@ function renderControls(poses, geometry) {
     state.source,
   );
   hide("pod-field", !m.pod);
+  if (m.pod) renderPodComparison(state);
   q("podOptic").disabled = !m.pod;
-  q("podBeam").disabled = !m.pod || state.podOptic === "original";
+  setOptions("podBeam",m.linnea ? [[30,state.podOptic === "linnea" ? "28° FWHM · без строгой отсечки" : "≤30° · решётка 7 × 5 мм / 20 мм"]] : [[30,"30° · проход 6 мм, глубина 17 мм"],[50,"50° · проход 10,4 мм, глубина 14,5 мм"]],state.podBeam);
+  q("podBeam").disabled = !m.pod || m.linnea || state.podOptic === "original";
+  setOptions("podOptic",m.linnea ? [["linneaCutoff","3 × LINNEA + решётка ≤30° · расчёт"],["linnea","3 × LINNEA без решётки · основной пучок 28°"]] : [["cutoff","Отсечка выбранного угла · проект"],["original","Исходная щель · без кассеты"],["lens","Линза 20° + отсечка · гипотеза"]],state.podOptic);
+  q("pod-note").textContent = m.linnea ? "Три LINNEA-GC2-30, щель 50 мм. Решётка: 7 проходов по 5 мм, стенки 1 мм, глубина 20 мм; расчётная граница 28,1° поперёк щели. При одинаковой мощности новая плата имеет другой PPF. Линза 94%: данные LEDiL для семейства LED; диаграмма аппроксимирована, near-field неизвестен. Без решётки свет выходит и шире 30°. CAD линз — только габаритные конверты; реальное покрытие даёт боковые хвосты." : "Общая щель корпуса — 42 мм. 30°: проход 6 мм и глубина 17 мм; 50°: проход 10,4 мм и глубина 14,5 мм. При сравнении мощность и PPF LED сохраняются. Угол ограничивается поперёк щели только в модели полностью поглощающих стенок; реальные покрытия могут дать боковую засветку. Без кассеты выбранный предел не действует. Линза 20° с 85% пропускания — неподтверждённая гипотеза.";
   hide("beam-field", !luminaires[state.model].customE27Controls);
   q("beamAngle").disabled = !luminaires[state.model].customE27Controls;
   q("beam-note").textContent = "Угол по половине максимума (FWHM). Мощность и общий PPF выбранной лампочки сохраняются; меняется распределение света. Проектная оптика, не измерение. " +
@@ -354,6 +359,7 @@ function renderControls(poses, geometry) {
     `${source.size[0]} × ${source.size[1]}${source.size[2] ? " × " + source.size[2] : ""} мм · ${sourceFit(state.mount, state.source).ok ? "входит по посадочному габариту" : "не входит"}${source.size[2] === null ? " · толщина/длина не подтверждена" : ""}`;
   if (source.prototype)
     q("fit").textContent += ` · PPF ≈ ${fmt(source.ppfLevels[1])} мкмоль/с · расчётный проект`;
+  if (m.linnea) q("fit").textContent += ` · данные одной из трёх плат; комплект ≈ ${fmt(source.ppfLevels[1]*3)} мкмоль/с до линз`;
   q("model-note").textContent = `${m.reference}. ${m.note}`;
   if (luminaires[state.model].customE27Controls)
     q("model-note").textContent = q("model-note").textContent.replace(

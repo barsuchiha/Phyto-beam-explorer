@@ -13,7 +13,7 @@ const close = (a, b) => assert.ok(Math.abs(a - b) < 1e-8, `${a} != ${b}`);
 const fixture = JSON.parse(readFileSync(new URL("./fixtures/source-import.json", import.meta.url)));
 
 test("all 13 sources reproduce the supplied calculator's electrical and thermal outputs", () => {
-  assert.equal(Object.keys(sourceSpecs).length, 19);
+  assert.equal(Object.keys(sourceSpecs).length, 22);
   assert.deepEqual(Object.keys(fittingSources).sort(), Object.keys(sourceSpecs).sort());
   for (const { source, input, expected } of fixture.cases) {
     const result = sourceBudget({

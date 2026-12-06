@@ -1,0 +1,18 @@
+{
+  "comparisons": [
+    {
+      "id": "old30",
+      "ppfd_relative_difference": 0.002634901951904136
+    },
+    {
+      "id": "linnea",
+      "ppfd_relative_difference": 0.000753709773893819
+    },
+    {
+      "id": "linneaCutoff",
+      "ppfd_relative_difference": 0.014074452434213807
+    }
+  ],
+  "nominal_full_angle_bound": 28.072486935852957,
+  "example_tolerance_bound": 29.430143301195553
+}

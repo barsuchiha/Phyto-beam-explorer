@@ -1,3 +1,4 @@
+import { podLinneaModules } from "../data/pod-linnea.js";
 import { podModules } from "../data/pod1000.js";
 import { luminaires } from "../data/luminaires.js";
 import { customE27 } from "../data/custom-e27.js";
@@ -40,6 +41,10 @@ export function lightOutput(state, count) {
   if (state.enabled === false) {
     const output = lightOutput({ ...state, enabled: true }, count);
     return { ...output, fluxes: output.fluxes.map(() => 0), note: "Питание лампы выключено. " + output.note };
+  }
+  if (podLinneaModules[state.source]) {
+    const source=podLinneaModules[state.source];
+    return {fluxes:source.ppfLevels.map(f=>f*count),curves:Array(3).fill("linnea30"),note:source.evidence+" Линзы: аппроксимация данных LEDiL 28° FWHM / 57° FWTM, 94% передачи до корпуса, не IES и не near-field файл. Пучок 30° ограничивается только решёткой и только при поглощающих стенках."};
   }
   if (podModules[state.source]) {
     const source=podModules[state.source];
